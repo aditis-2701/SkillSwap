@@ -1,0 +1,6 @@
+{
+  "name": "SkillSwap",
+  "description": "Peer skill exchange and time-credit learning platform created by Aditi Singh (Roll No. 2601070057).",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

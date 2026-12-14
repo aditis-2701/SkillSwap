@@ -1,0 +1,2908 @@
+# SKILLSWAP
+## Peer Skill Exchange & Time-Credit Platform
+### Final Product Requirements Document (PRD)
+
+**Product Creator:** Aditi Singh  
+**Roll Number:** 2601070057  
+**Version:** 2.0 — Final consolidated specification  
+**Product Type:** Responsive web application  
+**Primary Audience:** Students, college learners and young professionals  
+**Platform Model:** Peer-to-peer skill exchange using internal learning credits  
+**Primary Objective:** Deliver a reliable, secure and fully functional assessment-ready product with a distinctive visual identity and a roadmap for a larger learning ecosystem.
+
+---
+
+# DOCUMENT CONTROL
+
+## Decision status
+
+This PRD incorporates the following confirmed decisions:
+
+| Area | Final decision |
+|---|---|
+| First release | Assessment-first core |
+| Mentor cancellation | Full refund to learner |
+| No-show | Admin review |
+| Session completion | Mentor marks completed |
+| Direct skill exchange | Credit-based sessions only |
+| Communication | In-app chat |
+| Game style | Real skill-practice games |
+| Game rewards | XP, levels and achievements; no credits |
+| Profile privacy | Public profile with individual privacy controls |
+| 3D experience | Netflix-style rails with relevant 3D assets |
+| Theme | Dark |
+| Backend | Supabase |
+| Demo mode | Separate fictional demo accounts |
+| Skill verification | Self-declared skills plus optional assessments |
+| Extended features | All included in product roadmap |
+| Main priority | Reliability and functional correctness |
+
+## Requirement classifications
+
+Every requirement belongs to one of three groups:
+
+- **MUST:** Mandatory for the first assessment-ready release.
+- **SHOULD:** Important for product quality and reliability.
+- **ROADMAP:** Planned extended functionality that must not block the core release.
+
+The assessment's original requirements take precedence over optional product enhancements wherever there is a conflict.
+
+---
+
+# 1. PRODUCT FOUNDATION
+
+## 1.1 Product Overview
+
+SkillSwap is a peer-to-peer learning platform that allows members to teach skills they already possess and learn new skills from other members through a time-credit economy.
+
+Members do not pay conventional monetary fees for each session. Instead, they earn credits by teaching and spend those credits when booking learning sessions.
+
+The platform supports flexible participation: one member can be a learner and mentor simultaneously.
+
+SkillSwap combines five functional pillars:
+
+1. Skill discovery.
+2. Credit-based transactions.
+3. Session booking and management.
+4. Mentoring and reputation.
+5. Interactive skill development.
+
+The extended ecosystem adds skill games, project showcases, learning paths, matchmaking and community participation.
+
+## 1.2 Vision
+
+Create a collaborative learning ecosystem where everyone has something valuable to teach and something new to learn.
+
+## 1.3 Mission
+
+Make peer learning accessible, engaging, accountable and rewarding by allowing people to exchange knowledge rather than money.
+
+## 1.4 Problem Statement
+
+Students often possess useful skills but lack an accessible, reliable way to share them.
+
+A student may know Python but want to learn graphic design. Another may know graphic design but want to improve their programming skills.
+
+Although both students could help one another, they may not know each other or have a structured way to arrange sessions.
+
+Traditional tutoring can be expensive, while informal peer learning lacks scheduling, accountability and recognition.
+
+SkillSwap solves this by providing a structured environment for discovering skills, publishing teaching offers, booking sessions, exchanging credits and building a learning portfolio.
+
+## 1.5 Core Value Proposition
+
+**For learners**
+- Discover mentors.
+- Compare available learning opportunities.
+- Book sessions using earned credits.
+- Practise skills through interactive challenges.
+- Track learning progress.
+
+**For mentors**
+- Publish teaching offers.
+- Earn credits after successful teaching sessions.
+- Build a mentor reputation.
+- Collect genuine reviews.
+- Showcase verified skills.
+
+**For the community**
+- Discover complementary skills.
+- Collaborate on projects.
+- Share learning resources.
+- Participate in challenges.
+- Build visible records of progress.
+
+## 1.6 Product Principles
+
+1. Knowledge has value.
+2. Everyone can teach and learn.
+3. Every credit must be accounted for.
+4. Booking and cancellation rules must be fair.
+5. Trust and safety must be built into the system.
+6. Learning should be engaging.
+7. Design must support usability rather than distract from it.
+8. The application must remain functional on lower-performance devices.
+9. No feature may weaken the mandatory assessment workflows.
+
+---
+
+# 2. PRODUCT SCOPE AND RELEASE STRATEGY
+
+## 2.1 First Release — Assessment-Ready Core
+
+The first release MUST contain:
+
+1. Public landing page.
+2. Guest-accessible demo mode.
+3. Demo member switcher.
+4. Skill Marketplace.
+5. Credit Wallet.
+6. Session Booking.
+7. My Sessions.
+8. Mentor Desk.
+9. Member profiles.
+10. Basic notification functionality.
+11. Persistent Supabase backend.
+12. Secure server-side booking and wallet logic.
+13. Responsive design.
+14. Required assessment sample data.
+15. Public deployment.
+
+The first release must demonstrate every mandatory assessment scenario.
+
+## 2.2 Extended Product Roadmap
+
+The following features are part of the complete SkillSwap product vision but must be implemented after the mandatory core is stable:
+
+- Game Zone.
+- Skill Passport enhancements.
+- Optional skill assessments.
+- Skill Matchmaker.
+- Learning Quests.
+- Project Arena.
+- Community Hub.
+- In-app messaging enhancements.
+- Calendar.
+- Collaboration features.
+- Leaderboards.
+- Advanced recommendations.
+- Live Learning Rooms.
+
+The roadmap is not permission to leave core modules incomplete.
+
+## 2.3 Out of Scope
+
+The initial product does not require:
+
+- Real-money payments.
+- Cash withdrawal.
+- Cryptocurrency.
+- Paid subscriptions.
+- Native mobile applications.
+- Automated AI teaching.
+- Commercial certification issuance.
+- A mandatory 3D virtual-world interface.
+
+---
+
+# 3. USERS, ROLES AND ACCESS CONTROL
+
+## 3.1 Guest Visitor
+
+A guest can:
+- Visit the landing page.
+- Browse public marketplace content.
+- View public member profiles.
+- Explore available skills.
+- View public Game Zone previews.
+- Enter the demo experience without registering.
+
+A guest cannot:
+- Make real bookings.
+- Spend or earn real credits.
+- Access private account data.
+- Modify registered member information.
+
+A protected action should present a registration or demo-mode option.
+
+## 3.2 Demo Members
+
+Demo members are fictional pre-created profiles.
+
+The application MUST provide:
+- A visible demo member switcher.
+- Multiple fictional members.
+- Independent wallets.
+- Independent booking histories.
+- Teaching offers.
+- Learning interests.
+- Demo activity.
+- A reset-demo control.
+
+Switching demo members must update all member-specific information consistently.
+
+The demo dataset must be isolated from registered-user data.
+
+## 3.3 Registered Members
+
+Every registered member can:
+- Browse offers.
+- Create offers.
+- Book sessions.
+- Earn credits.
+- Spend credits.
+- Cancel eligible bookings.
+- Manage teaching sessions.
+- Review completed sessions.
+- Maintain a profile.
+- Participate in supported community features.
+- Play games.
+- Track XP and achievements.
+
+There is no permanent learner or mentor role.
+
+## 3.4 Administrator
+
+Administrators can:
+- Review reports.
+- Investigate disputes.
+- Moderate inappropriate content.
+- Suspend abusive accounts.
+- Review suspicious wallet activity.
+- Manage categories.
+- Review audit logs.
+- Resolve no-show cases.
+
+Administrative access must be protected by explicit authorization and must never be available merely by changing a frontend role field.
+
+## 3.5 Access Control Matrix
+
+| Action | Guest | Demo member | Registered member | Admin |
+|---|---|---|---|---|
+| Browse public offers | Yes | Yes | Yes | Yes |
+| View public profiles | Yes | Yes | Yes | Yes |
+| Create offers | No | Demo only | Yes | Authorized |
+| Book sessions | No | Demo only | Yes | Authorized |
+| View own wallet | No | Yes | Yes | Restricted |
+| Cancel own booking | No | Yes | Yes | Review/intervention |
+| Complete own teaching session | No | Yes | Yes | Intervention |
+| Submit review | No | Yes | Yes | No |
+| Moderate reports | No | No | No | Yes |
+
+---
+
+# 4. AUTHENTICATION AND ONBOARDING
+
+## 4.1 Registration
+
+Required fields:
+- Full name.
+- Email address.
+- Password.
+
+Optional fields:
+- Profile photograph.
+- Biography.
+- Learning interests.
+- Teaching skills.
+- Experience.
+
+Registration must validate mandatory fields, email format and account uniqueness.
+
+## 4.2 Login
+
+Support:
+- Email and password authentication.
+- Logout.
+- Session persistence.
+- Password reset.
+- Protected routes.
+- Expired-session handling.
+
+Use Supabase Authentication or an equivalent supported authentication mechanism.
+
+## 4.3 Onboarding
+
+After registration, guide members through:
+
+1. Creating their profile.
+2. Selecting learning interests.
+3. Adding teaching skills.
+4. Selecting preferred levels.
+5. Discovering recommended offers.
+6. Exploring the marketplace.
+
+Optional profile fields must be skippable.
+
+## 4.4 Initial Credits
+
+Every newly registered member receives exactly 10 credits.
+
+The grant must be recorded as an initial-credit transaction.
+
+The grant must be idempotent: repeated requests must never grant the same account another initial allocation.
+
+Demo members must receive their own fictional starting balances without affecting registered users.
+
+---
+
+# 5. INFORMATION ARCHITECTURE
+
+## 5.1 Main Navigation
+
+Desktop navigation:
+
+- Home.
+- Explore.
+- Game Zone.
+- My Learning.
+- Mentor Desk.
+- Projects.
+- Wallet.
+- Profile.
+
+Additional utility controls:
+- Search.
+- Notifications.
+- Demo member switcher.
+- Profile menu.
+- Settings.
+
+## 5.2 Core Routes
+
+| Route | Purpose |
+|---|---|
+| `/` | Public landing page |
+| `/home` | Member homepage |
+| `/explore` | Skill Marketplace |
+| `/offers/:id` | Offer details |
+| `/members/:id` | Public member profile |
+| `/wallet` | Credit Wallet |
+| `/sessions` | My Sessions |
+| `/mentor-desk` | Mentor Desk |
+| `/games` | Game Zone |
+| `/games/:id` | Individual game |
+| `/matchmaker` | Skill Matchmaker |
+| `/quests` | Learning Quests |
+| `/projects` | Project Arena |
+| `/community` | Community Hub |
+| `/messages` | In-app messaging |
+| `/notifications` | Notifications |
+| `/settings` | Account settings |
+| `/admin` | Administration |
+
+## 5.3 Navigation Behaviour
+
+- The current section must be visually identifiable.
+- Navigation must remain consistent.
+- Protected routes must check authorization.
+- Mobile navigation must be touch-friendly.
+- No essential action may depend exclusively on hover.
+- Guest browsing must remain possible.
+
+---
+
+# 6. HOMEPAGE AND DISCOVERY EXPERIENCE
+
+## 6.1 Creative Direction
+
+The homepage must combine:
+
+- Netflix-style content discovery.
+- Gen-Z visual energy.
+- A rich dark interface.
+- Professionally modelled Blender-quality 3D objects.
+- Clear, useful learning information.
+
+It must not look like a conventional educational dashboard or a generic AI-generated template.
+
+## 6.2 Hero Section
+
+The hero section displays:
+- Featured skill, mentor or learning collection.
+- Relevant high-quality 3D visual.
+- Short description.
+- Primary action.
+- Optional secondary action.
+
+Example:
+
+**Build Your First Website**
+
+Description: Learn the fundamentals of frontend development through practical peer sessions.
+
+Actions:
+- Explore Skills.
+- Find a Mentor.
+
+The featured content must connect to actual offers or learning collections.
+
+## 6.3 Homepage Content Rails
+
+The following horizontal content rails should be available:
+
+### Continue Learning
+Recently booked and currently active learning opportunities.
+
+### Trending Skills
+Offers with strong recent discovery and booking activity.
+
+### Recommended For You
+Offers based on interests, skill level and prior activity.
+
+### Popular Mentors
+Mentors with completed sessions and genuine ratings.
+
+### Explore by Category
+Programming, Design, Music, Languages, Academics, Business and other categories.
+
+### Recently Added
+Newly published offers.
+
+### Game Zone Picks
+Relevant skill-practice challenges.
+
+### Learning Quests
+Structured learning journeys.
+
+### Project Highlights
+Recently published community projects.
+
+## 6.4 Card Requirements
+
+Every skill card must display:
+- Artwork.
+- Offer title.
+- Mentor name.
+- Category.
+- Level.
+- Duration.
+- Credit cost.
+- Average rating.
+- Number of open slots.
+- Availability status.
+
+Cards must open the correct offer detail page.
+
+Hover previews may reveal extra information, but all essential information must remain available on mobile.
+
+## 6.5 Recommendations
+
+Initial recommendation signals:
+- Selected learning interests.
+- Previously booked categories.
+- Skill level.
+- Available slots.
+- Offer popularity.
+- Mentor rating.
+
+Recommendations must not show invalid or unavailable booking actions.
+
+---
+
+# 7. SKILL MARKETPLACE — MUST
+
+## 7.1 Purpose
+
+The marketplace allows members to discover, compare and book peer teaching offers.
+
+## 7.2 Minimum Dataset
+
+At least 12 offers must be available.
+
+Each offer must include:
+- Title.
+- Mentor name.
+- Category.
+- Level.
+- Duration.
+- Credit cost.
+- Average rating.
+- Number of open slots.
+
+All initial sample members and offers must be fictional.
+
+## 7.3 Offer Fields
+
+| Field | Rule |
+|---|---|
+| Offer ID | Unique |
+| Mentor ID | Existing member |
+| Title | Required |
+| Description | Required |
+| Category | Required |
+| Level | Beginner, Intermediate or Advanced |
+| Duration | 30 or 60 minutes |
+| Credit cost | Integer from 1 to 5 |
+| Rating | Calculated from eligible reviews |
+| Slots | Associated availability records |
+| Status | Draft, Active, Paused or Closed |
+
+## 7.4 Search
+
+Search by:
+- Offer title.
+- Mentor name.
+
+Search requirements:
+- Case-insensitive matching.
+- Whitespace trimming.
+- Dynamic results.
+- Clear empty state.
+
+## 7.5 Filters
+
+Category filter and skill-level filter must work together.
+
+Available levels:
+- Beginner.
+- Intermediate.
+- Advanced.
+
+## 7.6 Sorting
+
+Support:
+- Credit cost ascending.
+- Credit cost descending.
+- Rating ascending.
+- Rating descending.
+
+Search, filters and sorting must be composable.
+
+## 7.7 Availability
+
+Offers with zero open slots must:
+- Display Fully Booked.
+- Disable booking.
+- Remain visible in the marketplace.
+- Reject direct booking API attempts.
+
+## 7.8 Offer Detail Page
+
+Display:
+- Full description.
+- Mentor profile.
+- Skill level.
+- Duration.
+- Credit cost.
+- Average rating.
+- Reviews.
+- Available slots.
+- Verification indicators.
+- Related offers.
+- Booking action.
+- Report action.
+
+## 7.9 Offer Management
+
+Mentors can:
+- Create offers.
+- Edit their own offers.
+- Pause offers.
+- Close offers.
+- Add valid future availability.
+
+Offers with historical bookings must not be deleted in a way that removes booking or financial history.
+
+---
+
+# 8. CREDIT WALLET — MUST
+
+## 8.1 Credit Model
+
+Credits are internal platform units used for learning sessions.
+
+They are not money and cannot be withdrawn, sold or exchanged for cash.
+
+## 8.2 Initial Allocation
+
+Every new registered member receives 10 credits.
+
+## 8.3 Session Cost
+
+Session cost must be between 1 and 5 whole credits.
+
+## 8.4 Wallet Dashboard
+
+Display:
+- Current balance.
+- Total earned.
+- Total spent.
+- Total refunded.
+- Recent transactions.
+- Full ledger history.
+
+## 8.5 Transaction Types
+
+- Initial grant.
+- Booking deduction.
+- Cancellation refund.
+- Mentor earning.
+- Mentor-cancellation refund.
+- Approved administrative adjustment.
+
+## 8.6 Ledger Structure
+
+Every ledger entry must contain:
+
+- Transaction ID.
+- Member ID.
+- Transaction type.
+- Direction.
+- Amount.
+- Related booking ID where applicable.
+- Timestamp.
+- Description.
+- Transaction status.
+- Idempotency key or unique operation reference.
+
+## 8.7 Balance Invariant
+
+For each member:
+
+**Balance = Initial grants + Posted credits received − Posted credits spent**
+
+The ledger is the financial source of truth.
+
+A cached balance may be maintained for performance, but it must reconcile with the ledger.
+
+## 8.8 Booking
+
+On successful booking:
+- Learner credits are deducted immediately.
+- Booking debit is recorded.
+- Mentor receives no credits yet.
+
+## 8.9 Completion
+
+On successful session completion:
+- Mentor receives the booking's agreed credit cost.
+- An earning entry is recorded.
+- The transaction is associated with the booking.
+
+## 8.10 Refunds
+
+Refunds are separate transactions and must not overwrite or delete original booking deductions.
+
+## 8.11 Wallet Restrictions
+
+The frontend must never directly change wallet balances.
+
+All credit changes must pass through authorized server-side operations.
+
+Every transaction must be atomic, auditable and idempotent.
+
+---
+
+# 9. SESSION BOOKING ENGINE — MUST
+
+## 9.1 Booking Workflow
+
+1. Learner opens an offer.
+2. Learner selects an available slot.
+3. Learner confirms booking.
+4. Backend validates all rules.
+5. Backend reserves the slot.
+6. Learner credits are deducted.
+7. Booking record is created.
+8. Ledger entry is recorded.
+9. Unique booking ID is returned.
+10. Confirmation appears in the interface.
+
+## 9.2 Mandatory Booking Validation
+
+The backend MUST reject a booking when:
+
+1. Learner has insufficient credits.
+2. Selected slot is already taken.
+3. Selected slot is in the past.
+4. Learner already has three active bookings.
+5. Learner has another session overlapping the requested time.
+6. Learner is attempting to book their own offer.
+
+All six checks must be enforced server-side.
+
+## 9.3 Active Booking Definition
+
+For the assessment, a booking with status `Booked` is active until it becomes `Completed` or `Cancelled`.
+
+The three-booking limit applies to the learner's Booked sessions.
+
+## 9.4 Slot Requirements
+
+- Each offer must have multiple slots over the next seven days.
+- Each slot accepts one learner.
+- Each slot must belong to a valid offer and mentor.
+- Start time must precede end time.
+- Past slots cannot be booked.
+- Cancelled bookings release their slot.
+- A slot cannot be assigned to two bookings simultaneously.
+
+## 9.5 Overlap Detection
+
+Two sessions overlap when:
+
+`new_start < existing_end AND new_end > existing_start`
+
+Use the actual scheduled session interval, not merely the start time.
+
+## 9.6 Atomic Booking
+
+Booking must execute within a database transaction.
+
+The transaction must:
+- Lock or safely claim the slot.
+- Validate slot availability.
+- Validate wallet balance.
+- Validate active booking count.
+- Validate time overlap.
+- Validate ownership.
+- Insert booking.
+- Insert ledger debit.
+- Update cached balance if maintained.
+- Commit all changes together.
+
+If any operation fails, all changes must roll back.
+
+## 9.7 Concurrent Requests
+
+If two learners attempt to book the same slot simultaneously, only one may succeed.
+
+The other must receive a clear slot-unavailable error.
+
+## 9.8 Idempotency
+
+Repeated requests must not create duplicate bookings or duplicate deductions.
+
+Use a unique idempotency key for booking requests.
+
+## 9.9 Confirmation
+
+Show:
+- Unique booking ID.
+- Offer.
+- Mentor.
+- Learner.
+- Date and time.
+- Duration.
+- Credits deducted.
+- Updated wallet balance.
+- Booking status.
+
+---
+
+# 10. MY SESSIONS — MUST
+
+## 10.1 Purpose
+
+Provide a central place for learners to manage their bookings.
+
+## 10.2 Session Views
+
+- Upcoming.
+- Completed.
+- Cancelled.
+
+## 10.3 Session Information
+
+Each record must show:
+- Booking ID.
+- Skill title.
+- Mentor.
+- Date and time.
+- Duration.
+- Credit cost.
+- Status.
+
+## 10.4 Status Transitions
+
+The mandatory state transitions are:
+
+`Booked → Completed`
+
+`Booked → Cancelled`
+
+Completed and Cancelled are terminal states in the assessment workflow.
+
+No operation may silently reverse a terminal status.
+
+## 10.5 Learner Cancellation
+
+Cancellation is permitted only while status is Booked.
+
+The refund is calculated using the actual current time and scheduled start time.
+
+### Cancellation at least two hours before start
+
+Refund 100%.
+
+### Cancellation less than two hours before start
+
+Refund 50%, rounded down to a whole credit.
+
+Formula:
+
+`refund = floor(original_cost × 0.5)`
+
+### Examples
+
+| Original cost | Early refund | Late refund |
+|---:|---:|---:|
+| 1 | 1 | 0 |
+| 2 | 2 | 1 |
+| 3 | 3 | 1 |
+| 4 | 4 | 2 |
+| 5 | 5 | 2 |
+
+At exactly two hours before start, the full refund applies.
+
+## 10.6 Cancellation Transaction
+
+The cancellation transaction must:
+- Verify booking ownership.
+- Verify Booked status.
+- Calculate refund.
+- Change status to Cancelled.
+- Insert refund ledger entry.
+- Release the slot.
+- Record cancellation time.
+- Notify the mentor.
+
+All steps must be atomic.
+
+Repeated cancellation attempts must not produce repeated refunds.
+
+## 10.7 Rating
+
+After completion, the learner may submit:
+- One rating from 1 to 5 stars.
+- Optional written feedback.
+
+Rules:
+- Only the learner associated with the booking may rate it.
+- Only completed bookings are eligible.
+- Only one rating per booking.
+- Duplicate submissions must be rejected.
+- Offer average rating and review count must update.
+
+Average rating:
+
+`average = sum(valid ratings) / count(valid ratings)`
+
+The displayed value may be rounded for presentation, but calculations must use the stored rating values.
+
+---
+
+# 11. MENTOR DESK — MUST
+
+## 11.1 Purpose
+
+Allow members to create offers and manage bookings made on those offers.
+
+## 11.2 Dashboard
+
+Display:
+- Active offers.
+- Paused offers.
+- Total bookings.
+- Upcoming sessions.
+- Completed sessions.
+- Total credits earned.
+- Average rating.
+
+## 11.3 Create Offer
+
+Required fields:
+- Title.
+- Description.
+- Category.
+- Skill level.
+- Duration.
+- Credit cost.
+- At least one valid time slot.
+
+## 11.4 Validation
+
+Reject:
+- Empty title.
+- Empty description.
+- Missing category.
+- Invalid level.
+- Invalid duration.
+- Credit cost outside 1–5.
+- Missing availability.
+- Past availability.
+- Invalid start and end times.
+- Unauthorized offer edits.
+
+The initial offer must contain at least one slot. For assessment sample data, multiple slots should be provided.
+
+## 11.5 Booking List
+
+Mentors see bookings on their offers.
+
+Sort by scheduled start time, earliest first.
+
+Display:
+- Booking ID.
+- Learner.
+- Offer.
+- Date.
+- Time.
+- Duration.
+- Credits.
+- Status.
+
+## 11.6 Completion
+
+A mentor may mark a booking Completed only when:
+- The mentor owns the associated offer.
+- Booking status is Booked.
+- Current time is at or after the scheduled start time.
+
+On success:
+- Booking status becomes Completed.
+- Mentor earns the agreed credits.
+- Earning ledger entry is inserted.
+- Learner receives a notification.
+
+A mentor cannot:
+- Complete another mentor's booking.
+- Complete a Cancelled booking.
+- Complete a booking before its scheduled start.
+- Complete the same booking twice.
+
+## 11.7 Completion Confirmation Policy
+
+The mentor initiates completion.
+
+The learner does not need to confirm for the assessment completion workflow.
+
+However, the learner must be able to report a problem or suspected no-show. Such reports enter the dispute process and are handled without allowing duplicate credit transfers.
+
+---
+
+# 12. MENTOR CANCELLATIONS AND NO-SHOWS
+
+These are extended product policies selected by the product owner.
+
+They must coexist with the mandatory learner cancellation rule.
+
+## 12.1 Mentor Cancellation
+
+If a mentor cancels a Booked session:
+
+- Learner receives a full refund regardless of timing.
+- Booking becomes Cancelled.
+- Slot is released if the offer remains active.
+- Mentor is notified of the cancellation record.
+- A mentor-cancellation event is recorded.
+- Repeated cancellations can affect a reliability indicator.
+
+The learner's refund must be recorded as a separate ledger transaction.
+
+The mentor must not earn credits for a cancelled session.
+
+## 12.2 No-Show Policy
+
+No-show reports must enter an administrative review process.
+
+Possible cases:
+- Learner does not attend.
+- Mentor does not attend.
+- Both members dispute attendance.
+- Attendance evidence is inconclusive.
+
+Workflow:
+
+1. A member submits a no-show report.
+2. The system creates a dispute record.
+3. The other participant is notified.
+4. The case enters Open status.
+5. An administrator reviews available evidence.
+6. A resolution is recorded.
+7. Authorized financial adjustments, if any, are posted once.
+8. Both members receive the outcome.
+
+## 12.3 Dispute Statuses
+
+- Open.
+- Under Review.
+- Resolved.
+- Rejected.
+
+## 12.4 Dispute Data
+
+Store:
+- Booking ID.
+- Reporter ID.
+- Dispute type.
+- Description.
+- Evidence references.
+- Review status.
+- Resolution.
+- Admin notes.
+- Timestamps.
+
+## 12.5 Financial Protection During Review
+
+A disputed session must not automatically trigger a mentor earning or refund simply because a report was submitted.
+
+Any financial decision must be made through an authorized, auditable resolution operation.
+
+The original assessment status model remains intact for normal bookings: Booked, Completed and Cancelled.
+
+---
+
+# 13. MEMBER PROFILES AND SKILL PASSPORT
+
+## 13.1 Purpose
+
+A profile represents the member's teaching identity, learning history and achievements.
+
+## 13.2 Profile Fields
+
+- Display name.
+- Avatar.
+- Biography.
+- Interests.
+- Teaching skills.
+- Learning interests.
+- Experience.
+- Achievements.
+- Joined date.
+
+## 13.3 Teaching Statistics
+
+- Completed teaching sessions.
+- Teaching hours.
+- Average rating.
+- Credits earned.
+- Review count.
+
+## 13.4 Learning Statistics
+
+- Completed learning sessions.
+- Learning hours.
+- Skills explored.
+- Quests completed.
+- Learning achievements.
+
+## 13.5 Game Statistics
+
+- Total XP.
+- Current level.
+- Games played.
+- Personal bests.
+- Achievements.
+- Multiplayer statistics.
+
+## 13.6 Privacy Controls
+
+Profiles are public by default for the information the member chooses to share.
+
+Members must be able to control visibility of:
+- Biography.
+- Teaching skills.
+- Learning interests.
+- Achievement lists.
+- Game statistics.
+- Activity history.
+
+Private financial details, email addresses and wallet transactions must never appear on public profiles.
+
+---
+
+# 14. SKILL VERIFICATION
+
+## 14.1 Verification Model
+
+Members may declare skills without taking a test.
+
+Optional assessments provide an additional verification signal.
+
+The interface must distinguish:
+
+- Self-declared.
+- Assessment attempted.
+- Verified.
+- Assessment not passed.
+
+## 14.2 Assessment Data
+
+Each verification record stores:
+- Member ID.
+- Skill ID.
+- Assessment ID.
+- Assessment version.
+- Score.
+- Passing threshold.
+- Completion timestamp.
+- Status.
+
+## 14.3 Scoring Security
+
+The backend must validate assessment answers and calculate or verify scores.
+
+The frontend must not be trusted to submit arbitrary passing scores.
+
+## 14.4 Badge Behaviour
+
+Verified badges must only appear after successful validation.
+
+A self-declared skill must never be visually represented as formally verified.
+
+---
+
+# 15. GAME ZONE
+
+## 15.1 Purpose
+
+Game Zone is a dedicated skill-practice environment.
+
+It must provide actual interactive games related to the skills represented on SkillSwap.
+
+It must not be a page containing only generic quiz cards.
+
+## 15.2 Access
+
+- Available to all members.
+- Available in demo mode.
+- No credits required.
+- Supports solo and multiplayer.
+- Game results are linked to member profiles.
+
+## 15.3 Difficulty Levels
+
+Each supported game should implement:
+
+1. Easy.
+2. Medium.
+3. Hard.
+4. Expert.
+
+Difficulty must change the actual challenge, complexity or constraints.
+
+## 15.4 Solo Mode
+
+A member plays independently.
+
+The system records:
+- Game.
+- Difficulty.
+- Score.
+- Completion status.
+- XP.
+- Personal best.
+- Achievement eligibility.
+
+## 15.5 Multiplayer Mode
+
+Supported formats:
+- Head-to-head.
+- Shared challenge rooms.
+- Timed group competitions.
+
+Requirements:
+- Unique room IDs.
+- Player membership.
+- Server-controlled room state.
+- Synchronized challenge state.
+- Server-validated results.
+- Disconnect handling.
+- Room expiration.
+
+## 15.6 Individual Games
+
+### A. Code Arena
+
+Skills: Programming and problem-solving.
+
+Mechanics:
+- Debug code.
+- Predict program output.
+- Arrange code statements.
+- Identify logical errors.
+- Complete timed programming puzzles.
+
+Controls:
+- Keyboard input.
+- Code editor.
+- Drag and drop.
+- Structured answer selection.
+
+### B. Rhythm Room
+
+Skills: Music and rhythm.
+
+Mechanics:
+- Match beats.
+- Identify note patterns.
+- Repeat rhythmic sequences.
+- Recognize rhythm changes.
+
+Controls:
+- Keyboard or touch.
+- Audio playback.
+- Timing-based interactions.
+
+### C. Design Studio
+
+Skills: Graphic and interface design.
+
+Mechanics:
+- Match colour palettes.
+- Arrange layouts.
+- Choose typography.
+- Build visual hierarchy.
+- Solve composition challenges.
+
+Controls:
+- Drag and drop.
+- Colour selection.
+- Canvas interaction.
+
+### D. Word Quest
+
+Skills: Language and communication.
+
+Mechanics:
+- Vocabulary matching.
+- Sentence construction.
+- Grammar correction.
+- Word arrangement.
+- Contextual language challenges.
+
+### E. Mind Lab
+
+Skills: Reasoning, mathematics and academics.
+
+Mechanics:
+- Pattern recognition.
+- Logical puzzles.
+- Mathematical challenges.
+- Sequence completion.
+- Spatial reasoning.
+
+## 15.7 XP and Progression
+
+Members earn XP through:
+- Valid challenge completion.
+- Difficulty progression.
+- Personal-best improvements.
+- Multiplayer participation.
+- Skill-specific achievements.
+
+XP must not be converted into credits.
+
+No Game Zone action may alter a member's learning wallet.
+
+## 15.8 Achievements
+
+Examples:
+- First Challenge.
+- Debugging Rookie.
+- Rhythm Master.
+- Design Explorer.
+- Logic Legend.
+- Multiplayer Champion.
+- Practice Streak.
+
+Every achievement must have explicit server-verifiable eligibility criteria.
+
+## 15.9 Leaderboards
+
+Support:
+- Global.
+- Game-specific.
+- Weekly.
+- Community or friends.
+
+Only validated results may contribute to leaderboards.
+
+## 15.10 Anti-Cheating
+
+- Validate scores server-side.
+- Prevent duplicate reward claims.
+- Prevent arbitrary XP submission.
+- Validate challenge completion.
+- Apply request limits.
+- Record suspicious result patterns.
+
+## 15.11 Profile Integration
+
+Game progress appears in the Skill Passport subject to member privacy settings.
+
+---
+
+# 16. SKILL MATCHMAKER
+
+## 16.1 Purpose
+
+Discover members with complementary teaching and learning interests.
+
+Example:
+
+Member A:
+- Can teach Python.
+- Wants to learn design.
+
+Member B:
+- Can teach design.
+- Wants to learn Python.
+
+The system identifies a potential match.
+
+## 16.2 Matching Signals
+
+- Teaching skills.
+- Learning interests.
+- Skill level.
+- Availability.
+- Preferred learning format.
+- Voluntarily supplied time-zone information.
+
+## 16.3 Match Results
+
+Display:
+- Member profile.
+- Complementary skills.
+- Shared interests.
+- Availability overlap.
+- Suggested offers.
+
+## 16.4 Transaction Rule
+
+A match is a discovery feature, not a financial bypass.
+
+All actual sessions must use the normal credit-based booking system.
+
+No direct barter sessions or unrecorded exchanges are supported.
+
+---
+
+# 17. LEARNING QUESTS
+
+## 17.1 Purpose
+
+Provide structured learning journeys that connect marketplace offers and Game Zone challenges.
+
+## 17.2 Quest Structure
+
+Each quest contains:
+- Title.
+- Description.
+- Category.
+- Difficulty.
+- Ordered stages.
+- Completion criteria.
+- Suggested offers.
+- Suggested practice games.
+- Progress status.
+
+## 17.3 Example: Frontend Development
+
+1. HTML Foundations.
+2. CSS Fundamentals.
+3. JavaScript Basics.
+4. DOM Manipulation.
+5. Responsive Design.
+6. Mini Project.
+
+Each stage may recommend a mentor and a related Game Zone challenge.
+
+## 17.4 Progress
+
+Members can:
+- Start a quest.
+- Continue from the last stage.
+- View completed stages.
+- View suggested offers.
+- Track milestones.
+
+Quest completion must never create learning credits.
+
+---
+
+# 18. PROJECT ARENA
+
+## 18.1 Purpose
+
+Allow members to showcase projects and receive feedback.
+
+## 18.2 Project Fields
+
+- Project title.
+- Description.
+- Category.
+- Cover image.
+- Media attachments.
+- External links.
+- Creator.
+- Skills used.
+- Visibility.
+- Creation date.
+
+## 18.3 Supported Links
+
+- GitHub.
+- Portfolio websites.
+- Design previews.
+- Video demonstrations.
+
+## 18.4 Interactions
+
+Members can:
+- Publish projects.
+- View projects.
+- Like projects.
+- Comment.
+- Share projects.
+- Report inappropriate content.
+
+## 18.5 Safety
+
+External URLs must be validated.
+
+User-generated content must be sanitized.
+
+Reports must enter moderation workflows.
+
+---
+
+# 19. COMMUNITY HUB
+
+## 19.1 Purpose
+
+Support learning interactions outside scheduled sessions.
+
+## 19.2 Features
+
+- Questions and answers.
+- Resource sharing.
+- Project discussions.
+- Skill-related posts.
+- Community announcements.
+- Discussion categories.
+
+## 19.3 Safety
+
+- Report content.
+- Block or mute members.
+- Moderate inappropriate content.
+- Prevent spam.
+- Apply rate limits.
+
+Community participation must not generate learning credits.
+
+---
+
+# 20. IN-APP MESSAGING AND NOTIFICATIONS
+
+## 20.1 Messaging
+
+The selected communication model is in-app chat.
+
+First implementation should support:
+- One-to-one conversations.
+- Conversation list.
+- Text messages.
+- Message timestamps.
+- Read status.
+- Unread counts.
+- Basic message reporting.
+- Blocking or restricting abusive users.
+
+Messaging should be available to appropriate authenticated members.
+
+## 20.2 Conversation Access
+
+Members must not be able to access conversations belonging to other users.
+
+A conversation should only be accessible to its authorized participants.
+
+## 20.3 Notifications
+
+Generate notifications for:
+- Booking confirmation.
+- Booking cancellation.
+- Refund.
+- Mentor earning.
+- Session completion.
+- New review.
+- New message.
+- Dispute update.
+- Offer activity.
+- Achievement.
+- Match suggestion.
+
+## 20.4 Notification Fields
+
+- Notification ID.
+- Recipient ID.
+- Type.
+- Message.
+- Related entity.
+- Created timestamp.
+- Read timestamp.
+
+Notifications must not expose private financial or account information to unauthorized users.
+
+---
+
+# 21. CALENDAR
+
+The calendar is a roadmap feature and should use actual booking records.
+
+Display:
+- Upcoming sessions.
+- Completed sessions.
+- Cancelled sessions.
+- Personal availability.
+
+Requirements:
+- Correct time-zone handling.
+- Mobile-responsive view.
+- Clear status labels.
+- Links to relevant session records.
+
+Do not create duplicate financial or booking records for calendar events.
+
+---
+
+# 22. UI/UX DESIGN SYSTEM
+
+## 22.1 Design Identity
+
+**Netflix-style discovery + Gen-Z gaming culture + professionally modelled 3D objects.**
+
+The design should feel contemporary, immersive and distinctive without sacrificing usability.
+
+## 22.2 Theme
+
+Default theme: Dark.
+
+Visual direction:
+- Deep charcoal or near-black surfaces.
+- Carefully selected vibrant accents.
+- Strong typography.
+- Clear text hierarchy.
+- Controlled gradients.
+- Distinct section layouts.
+- Subtle motion.
+
+Avoid:
+- Excessive neon.
+- Generic AI-dashboard aesthetics.
+- Repetitive glassmorphism.
+- Excessive glow effects.
+- Identical cards for every section.
+
+## 22.3 Typography
+
+Use a modern, readable sans-serif type system.
+
+Establish consistent:
+- Display headings.
+- Section headings.
+- Body text.
+- Labels.
+- Metadata.
+- Button text.
+
+Do not sacrifice readability for decorative styling.
+
+## 22.4 Blender Asset Direction
+
+Use relevant, professionally created 3D objects.
+
+Preferred sources:
+- Blender-created models.
+- Professionally sourced licensed models.
+- Optimized GLB/GLTF assets.
+
+Do not use unrelated objects merely for decoration.
+
+### Programming
+- Laptops.
+- Monitors.
+- Keyboards.
+- Code-related objects.
+
+### Music
+- Guitars.
+- Keyboards.
+- Headphones.
+- Speakers.
+
+### Design
+- Brushes.
+- Colour palettes.
+- Typography objects.
+- Creative tools.
+
+### Academics
+- Books.
+- Scientific objects.
+- Laboratory equipment.
+
+### Business
+- Charts.
+- Presentation objects.
+- Workspaces.
+
+Assets must have consistent materials, lighting, quality and art direction.
+
+## 22.5 Technical Visual Stack
+
+- Blender.
+- Three.js.
+- React Three Fiber.
+- GLB/GLTF.
+- Optimized textures.
+
+Requirements:
+- Lazy loading.
+- Reusable assets.
+- Low polygon counts where appropriate.
+- Compressed textures.
+- Fallback images.
+- Reduced-motion support.
+- Mobile performance optimization.
+
+A 3D asset must never block access to essential content or booking actions.
+
+## 22.6 Interaction Design
+
+Supported interactions:
+- Horizontal discovery rails.
+- Hover previews.
+- Smooth transitions.
+- XP progress animations.
+- Interactive 3D objects.
+- Loading skeletons.
+- Toast notifications.
+- Responsive menus.
+
+Animations must remain subtle and functional.
+
+## 22.7 Responsive Behaviour
+
+### Desktop
+- Full navigation.
+- Wide content rails.
+- Richer 3D presentation.
+
+### Tablet
+- Adapted content widths.
+- Reduced columns.
+- Compact navigation.
+
+### Mobile
+- Touch-friendly controls.
+- Compact navigation.
+- Responsive cards.
+- Optimized assets.
+- No horizontal page overflow.
+- No hover-only functionality.
+
+---
+
+# 23. TECHNOLOGY ARCHITECTURE
+
+## 23.1 Approved Stack
+
+### Frontend
+- React.
+- TypeScript.
+- Vite or equivalent build tooling.
+- React Router.
+- Reusable UI components.
+
+### Visual layer
+- Three.js.
+- React Three Fiber.
+- Drei where useful.
+- Blender-created or professionally sourced GLB/GLTF assets.
+
+### Backend
+- Supabase.
+- PostgreSQL.
+- Supabase Authentication.
+- Supabase Storage.
+- Row Level Security.
+- Supabase Edge Functions or secure database functions.
+
+### Deployment
+- Vercel.
+
+## 23.2 Architecture Principles
+
+The frontend is responsible for presentation and user interaction.
+
+The backend is responsible for:
+- Authentication.
+- Authorization.
+- Validation.
+- Financial transactions.
+- Booking concurrency.
+- Session status transitions.
+- Game result validation.
+- Notifications.
+- Moderation.
+
+The browser must not be the authority for financial or booking state.
+
+## 23.3 Data Flow
+
+Browser application  
+→ Supabase authentication  
+→ Authorized API or Edge Function  
+→ Business logic  
+→ PostgreSQL transaction  
+→ Persistent database records  
+→ Updated application state
+
+## 23.4 Business Logic Functions
+
+Centralize critical operations:
+
+- `registerMember()`
+- `grantInitialCredits()`
+- `createOffer()`
+- `createAvailabilitySlot()`
+- `createBooking()`
+- `cancelLearnerBooking()`
+- `cancelMentorBooking()`
+- `completeSession()`
+- `processRefund()`
+- `transferMentorEarning()`
+- `submitReview()`
+- `submitGameResult()`
+- `resolveDispute()`
+
+Critical rules must not be duplicated independently across frontend components.
+
+---
+
+# 24. DATABASE SCHEMA
+
+Use PostgreSQL with UUID primary keys, foreign keys, constraints, indexes and timestamps.
+
+## 24.1 profiles
+
+- `id`
+- `user_id`
+- `display_name`
+- `avatar_url`
+- `bio`
+- `time_zone`
+- `profile_visibility`
+- `created_at`
+- `updated_at`
+
+`user_id` must reference the authenticated account.
+
+## 24.2 categories
+
+- `id`
+- `name`
+- `description`
+- `icon`
+- `artwork_reference`
+- `created_at`
+
+## 24.3 skills
+
+- `id`
+- `category_id`
+- `name`
+- `description`
+- `created_at`
+
+## 24.4 member_skills
+
+- `id`
+- `member_id`
+- `skill_id`
+- `relationship_type`
+- `proficiency_level`
+- `verification_status`
+- `created_at`
+
+Relationship type:
+- Teaching.
+- Learning.
+
+## 24.5 offers
+
+- `id`
+- `mentor_id`
+- `skill_id`
+- `title`
+- `description`
+- `category_id`
+- `level`
+- `duration_minutes`
+- `credit_cost`
+- `status`
+- `created_at`
+- `updated_at`
+
+Constraints:
+- Duration must be 30 or 60.
+- Cost must be between 1 and 5.
+- Level must be an approved value.
+
+## 24.6 availability_slots
+
+- `id`
+- `offer_id`
+- `mentor_id`
+- `starts_at`
+- `ends_at`
+- `status`
+- `created_at`
+
+Constraints:
+- Start precedes end.
+- Slot belongs to a valid offer.
+- Slot has one booking at most.
+- Slot must not be in the past when booked.
+
+## 24.7 bookings
+
+- `id`
+- `public_booking_id`
+- `offer_id`
+- `learner_id`
+- `mentor_id`
+- `slot_id`
+- `credit_cost_snapshot`
+- `status`
+- `created_at`
+- `completed_at`
+- `cancelled_at`
+- `cancellation_reason`
+
+Store the original credit cost as a snapshot. Later offer price edits must not change historical booking costs.
+
+## 24.8 wallets
+
+- `id`
+- `member_id`
+- `cached_balance`
+- `updated_at`
+
+The cached balance must reconcile with the ledger.
+
+## 24.9 credit_transactions
+
+- `id`
+- `member_id`
+- `booking_id`
+- `type`
+- `direction`
+- `amount`
+- `status`
+- `idempotency_key`
+- `description`
+- `created_at`
+
+Use integer credit amounts.
+
+Only posted transactions affect balances.
+
+## 24.10 reviews
+
+- `id`
+- `booking_id`
+- `offer_id`
+- `mentor_id`
+- `learner_id`
+- `rating`
+- `comment`
+- `created_at`
+
+A unique constraint must enforce one review per booking.
+
+## 24.11 notifications
+
+- `id`
+- `recipient_id`
+- `type`
+- `message`
+- `related_entity_id`
+- `read_at`
+- `created_at`
+
+## 24.12 conversations
+
+- `id`
+- `created_at`
+- `updated_at`
+
+## 24.13 conversation_participants
+
+- `conversation_id`
+- `member_id`
+- `joined_at`
+
+Use a composite unique constraint.
+
+## 24.14 messages
+
+- `id`
+- `conversation_id`
+- `sender_id`
+- `body`
+- `created_at`
+- `edited_at`
+- `deleted_at`
+
+## 24.15 reports
+
+- `id`
+- `reporter_id`
+- `target_type`
+- `target_id`
+- `reason`
+- `description`
+- `status`
+- `admin_notes`
+- `created_at`
+- `resolved_at`
+
+## 24.16 disputes
+
+- `id`
+- `booking_id`
+- `reporter_id`
+- `category`
+- `description`
+- `evidence_reference`
+- `status`
+- `resolution`
+- `created_at`
+- `resolved_at`
+
+## 24.17 audit_logs
+
+- `id`
+- `actor_id`
+- `action`
+- `entity_type`
+- `entity_id`
+- `metadata`
+- `created_at`
+
+## 24.18 game_sessions
+
+- `id`
+- `game_id`
+- `member_id`
+- `room_id`
+- `difficulty`
+- `score`
+- `xp_awarded`
+- `status`
+- `started_at`
+- `completed_at`
+
+## 24.19 achievements
+
+- `id`
+- `title`
+- `description`
+- `criteria`
+- `icon_reference`
+
+## 24.20 member_achievements
+
+- `id`
+- `member_id`
+- `achievement_id`
+- `earned_at`
+
+## 24.21 verification_records
+
+- `id`
+- `member_id`
+- `skill_id`
+- `assessment_id`
+- `assessment_version`
+- `score`
+- `passing_threshold`
+- `status`
+- `completed_at`
+
+## 24.22 projects
+
+- `id`
+- `creator_id`
+- `title`
+- `description`
+- `category_id`
+- `cover_image_url`
+- `visibility`
+- `created_at`
+
+## 24.23 quests
+
+- `id`
+- `title`
+- `description`
+- `category_id`
+- `difficulty`
+- `status`
+
+## 24.24 quest_stages
+
+- `id`
+- `quest_id`
+- `position`
+- `title`
+- `description`
+- `completion_criteria`
+
+## 24.25 member_quest_progress
+
+- `id`
+- `member_id`
+- `quest_id`
+- `stage_id`
+- `status`
+- `completed_at`
+
+---
+
+# 25. SUPABASE SECURITY AND ROW LEVEL SECURITY
+
+## 25.1 Authentication
+
+Use Supabase Authentication for registered members.
+
+Never store plaintext passwords.
+
+## 25.2 Row Level Security
+
+Enable RLS on all tables containing member-specific or private data.
+
+Policies must ensure:
+- Members can read and edit permitted fields of their own profiles.
+- Members cannot access another member's private wallet.
+- Members can view their own booking records.
+- Mentors can view bookings associated with their offers.
+- Learners can view bookings they created.
+- Only authorized participants can read a conversation.
+- Only conversation participants can send messages.
+- Only authorized administrators can access moderation records.
+
+## 25.3 Financial Table Protection
+
+Clients must not have direct permission to insert arbitrary credit transactions or update wallet balances.
+
+Wallet operations must use secure server-side functions with explicit ownership validation.
+
+## 25.4 Service Role
+
+The Supabase service-role key must never be exposed in frontend code.
+
+All privileged operations must execute in a trusted server environment.
+
+## 25.5 Demo Isolation
+
+Demo data must use a separate data namespace or separate database structure with explicit access boundaries.
+
+A demo member switcher must never be implemented as a mechanism for impersonating a registered member.
+
+The public demo should use fictional accounts only.
+
+## 25.6 Public Deployment
+
+The landing page and demo experience must be accessible without mandatory sign-in.
+
+Registered accounts must still use authentication.
+
+This satisfies the public-link requirement without weakening registered-user privacy.
+
+---
+
+# 26. API AND BACKEND FUNCTION SPECIFICATIONS
+
+The exact transport can use Supabase Edge Functions and database RPCs. The following operations and behaviours are mandatory.
+
+## 26.1 Authentication
+
+- Register.
+- Login.
+- Logout.
+- Password reset.
+- Get current member.
+
+## 26.2 Profiles
+
+- Get public profile.
+- Get own profile.
+- Update own profile.
+- Update privacy settings.
+- Get own statistics.
+
+## 26.3 Marketplace
+
+- List offers.
+- Search offers.
+- Filter offers.
+- Sort offers.
+- Get offer details.
+- Create offer.
+- Update offer.
+- Pause offer.
+- Close offer.
+
+## 26.4 Availability
+
+- List slots.
+- Create slots.
+- Update eligible slots.
+- Remove unbooked future slots.
+
+Booked slots cannot be silently deleted.
+
+## 26.5 Booking
+
+`createBooking(offerId, slotId, idempotencyKey)`
+
+Backend must:
+1. Authenticate member or validate demo context.
+2. Load offer.
+3. Validate offer status.
+4. Validate slot.
+5. Validate learner is not mentor.
+6. Validate wallet balance.
+7. Validate active booking count.
+8. Validate time overlap.
+9. Atomically reserve slot.
+10. Deduct credits.
+11. Create booking.
+12. Record ledger debit.
+13. Return booking confirmation.
+
+## 26.6 Cancellation
+
+`cancelBooking(bookingId, idempotencyKey)`
+
+Backend must:
+- Verify ownership.
+- Verify Booked status.
+- Determine cancellation initiator.
+- Calculate refund according to the correct policy.
+- Update booking.
+- Release slot.
+- Insert refund transaction.
+- Prevent duplicate execution.
+
+## 26.7 Completion
+
+`completeSession(bookingId, idempotencyKey)`
+
+Backend must:
+- Verify mentor ownership.
+- Verify Booked status.
+- Verify current time is at or after scheduled start.
+- Change status to Completed.
+- Insert mentor earning.
+- Update cached balance if used.
+- Notify learner.
+- Prevent duplicate execution.
+
+## 26.8 Wallet
+
+- Get balance.
+- Get ledger.
+- Get totals.
+- Export ledger.
+
+## 26.9 Reviews
+
+- Submit review.
+- Get offer reviews.
+- Get mentor rating summary.
+
+## 26.10 Messaging
+
+- Create or retrieve conversation.
+- List conversations.
+- List messages.
+- Send message.
+- Mark messages read.
+- Report conversation content.
+
+## 26.11 Game Zone
+
+- List games.
+- Get game details.
+- Start game.
+- Create multiplayer room.
+- Join room.
+- Submit result.
+- Retrieve member progress.
+- Retrieve leaderboard.
+
+## 26.12 Moderation
+
+- Submit report.
+- List admin reports.
+- Update report status.
+- Create dispute.
+- Resolve dispute.
+- Post authorized financial adjustment.
+
+## 26.13 API Error Contract
+
+Every error should include:
+- Stable error code.
+- Human-readable message.
+- Optional validation details.
+- Request ID.
+
+Do not expose database internals, credentials, stack traces or sensitive information.
+
+---
+
+# 27. TRANSACTIONAL BUSINESS RULES
+
+## 27.1 Booking Transaction
+
+A successful booking creates:
+- One booking.
+- One learner debit.
+- One slot reservation.
+
+It must not create a mentor earning.
+
+## 27.2 Learner Cancellation Transaction
+
+A successful cancellation creates:
+- One status transition to Cancelled.
+- One refund transaction.
+- One slot release.
+
+## 27.3 Mentor Cancellation Transaction
+
+A successful mentor cancellation creates:
+- One status transition to Cancelled.
+- One full learner refund.
+- One slot release.
+- One cancellation audit record.
+
+## 27.4 Completion Transaction
+
+A successful completion creates:
+- One status transition to Completed.
+- One mentor earning.
+- One notification.
+
+## 27.5 Exactly-Once Financial Effect
+
+The database must enforce one financial effect per booking event.
+
+Use:
+- Unique transaction references.
+- Idempotency keys.
+- Database constraints.
+- Atomic transactions.
+- Authorization checks.
+
+## 27.6 Historical Integrity
+
+Never delete financial transactions to correct an error.
+
+Use a reversal or compensating transaction with a clear audit reference.
+
+---
+
+# 28. TIME AND TIME-ZONE RULES
+
+## 28.1 Time Source
+
+All critical time validation must use trusted backend time.
+
+Do not trust a browser-supplied timestamp for:
+- Past-slot checks.
+- Cancellation calculations.
+- Session completion eligibility.
+
+## 28.2 Storage
+
+Store timestamps in UTC.
+
+Display times in the member's selected time zone.
+
+## 28.3 Cancellation Boundary
+
+At exactly two hours before start, full refund applies.
+
+Less than two hours before start, 50% rounded down applies.
+
+## 28.4 Slot Window
+
+Availability for assessment offers must fall within the next seven days.
+
+A booking must be rejected if the slot has already started or is in the past.
+
+---
+
+# 29. PERFORMANCE AND NON-FUNCTIONAL REQUIREMENTS
+
+## 29.1 Performance
+
+- Fast initial page load.
+- Responsive search and filtering.
+- Efficient database queries.
+- Pagination for large lists.
+- Lazy loading of large media.
+- Avoid unnecessary repeated requests.
+- Optimize 3D models and textures.
+
+## 29.2 Reliability
+
+- Database-backed persistence.
+- Atomic financial operations.
+- Concurrency-safe booking.
+- Consistent member switching.
+- Graceful network failure handling.
+- Recoverable application state.
+
+## 29.3 Accessibility
+
+- Keyboard-accessible controls.
+- Visible focus states.
+- Labelled form fields.
+- Readable text.
+- Sufficient contrast.
+- Accessible status announcements.
+- Alternative text.
+- Reduced-motion support.
+
+## 29.4 Browser Support
+
+Support current major desktop and mobile browsers.
+
+## 29.5 Mobile Support
+
+All core workflows must work on mobile:
+- Marketplace browsing.
+- Booking.
+- Wallet.
+- Cancellation.
+- Mentor Desk.
+- Profile.
+- Messaging.
+
+## 29.6 3D Fallback
+
+If a 3D asset fails:
+- Display a relevant fallback image.
+- Keep the section usable.
+- Do not block navigation.
+- Do not block booking.
+
+---
+
+# 30. ERROR HANDLING AND EMPTY STATES
+
+Every major module must support clear loading, success, error and empty states.
+
+## Marketplace
+- No matching offers.
+- No category results.
+- Fully booked.
+- Offer paused.
+- Missing artwork.
+
+## Wallet
+- No transactions.
+- Failed transaction load.
+- Unavailable balance.
+- Export failure.
+
+## Booking
+- Insufficient credits.
+- Slot unavailable.
+- Booking limit reached.
+- Overlapping session.
+- Self-booking.
+- Past slot.
+- Network retry.
+
+## My Sessions
+- No upcoming sessions.
+- No completed sessions.
+- No cancelled sessions.
+- Cancellation not permitted.
+
+## Mentor Desk
+- No offers.
+- No bookings.
+- Invalid form.
+- No available slots.
+
+## Game Zone
+- No games available.
+- Game load failure.
+- Multiplayer room expired.
+- Result submission failure.
+
+All user-facing errors must explain the problem and, where appropriate, how to correct it.
+
+---
+
+# 31. SECURITY AND ABUSE PREVENTION
+
+## 31.1 Input Validation
+
+Validate all user-generated input on the backend.
+
+## 31.2 Content Safety
+
+- Sanitize rich text.
+- Validate uploads.
+- Restrict file types and sizes.
+- Validate external links.
+- Prevent malicious HTML or script injection.
+
+## 31.3 Rate Limiting
+
+Apply reasonable rate limits to:
+- Authentication.
+- Booking requests.
+- Messaging.
+- Reviews.
+- Reports.
+- Game result submissions.
+
+## 31.4 Fraud Prevention
+
+Detect or prevent:
+- Duplicate bookings.
+- Duplicate refunds.
+- Duplicate mentor earnings.
+- Fake reviews.
+- Unauthorized wallet changes.
+- Fake game scores.
+- XP manipulation.
+- Demo-to-real data access.
+- Unauthorized session completion.
+
+## 31.5 Auditability
+
+Log sensitive operations:
+- Wallet changes.
+- Booking creation.
+- Cancellation.
+- Completion.
+- Dispute resolution.
+- Administrative adjustments.
+- Account suspension.
+
+Audit logs must not contain passwords or secret tokens.
+
+---
+
+# 32. TESTING STRATEGY
+
+## 32.1 Unit Tests
+
+Test:
+- Credit balance calculations.
+- Refund calculations.
+- Overlap detection.
+- Booking limits.
+- Slot eligibility.
+- Rating eligibility.
+- Status transitions.
+- XP calculations.
+- Achievement rules.
+
+## 32.2 Integration Tests
+
+Test:
+- Booking with wallet.
+- Cancellation with refund.
+- Mentor cancellation with full refund.
+- Completion with mentor earning.
+- Slot reopening.
+- Rating with offer average.
+- Authentication and RLS.
+- Demo isolation.
+- Notifications.
+- Messaging permissions.
+
+## 32.3 Concurrency Tests
+
+Simulate multiple learners booking the same slot.
+
+Expected:
+- One successful booking.
+- All other requests rejected.
+- Exactly one debit.
+- Exactly one booking record.
+
+## 32.4 End-to-End Tests
+
+### Journey A: Learn
+Register → Receive 10 credits → Browse → Book → Complete → Rate.
+
+### Journey B: Teach
+Register → Create offer → Receive booking → Complete session → Earn credits.
+
+### Journey C: Early Cancellation
+Book → Cancel more than two hours before → Full refund → Slot reopens.
+
+### Journey D: Late Cancellation
+Book → Cancel less than two hours before → 50% rounded-down refund.
+
+### Journey E: Mentor Cancellation
+Book → Mentor cancels → Full learner refund → Slot reopens.
+
+### Journey F: No-Show
+Book → Report no-show → Admin review → Resolution → Audited financial outcome if needed.
+
+### Journey G: Game Zone
+Open game → Select difficulty → Play → Earn XP → Unlock achievement → View profile.
+
+### Journey H: Demo Isolation
+Open public demo → Switch members → Book → Refresh → Verify persistence → Confirm no real account data is affected.
+
+---
+
+# 33. MANDATORY ASSESSMENT ACCEPTANCE TESTS
+
+| Test case | Expected outcome |
+|---|---|
+| New member registers | Exactly 10 credits granted |
+| Book 3-credit session with 10 credits | Balance becomes 7 |
+| Book 5-credit session with 4 credits | Rejected |
+| Book own offer | Rejected |
+| Book occupied slot | Rejected |
+| Attempt fourth active booking | Rejected |
+| Book overlapping session | Rejected |
+| Book past slot | Rejected |
+| Cancel 5 hours before, cost 3 | Refund 3 |
+| Cancel 1 hour before, cost 3 | Refund 1 |
+| Cancel exactly 2 hours before | Full refund |
+| Cancel completed session | Rejected |
+| Complete before start | Rejected |
+| Complete after start | Mentor earns credits |
+| Complete cancelled session | Rejected |
+| Complete twice | Second attempt rejected |
+| Rate completed session | Accepted once |
+| Rate same session twice | Second attempt rejected |
+| Create offer without slot | Rejected |
+| Fully booked offer | Booking disabled |
+| Refresh application | Data persists |
+
+## 33.1 Wallet Reconciliation Test
+
+After every transaction:
+
+`Expected balance = sum of all posted credits in - sum of all posted credits out`
+
+The test must run for:
+- Learner.
+- Mentor.
+- Demo member.
+- Registered member.
+
+## 33.2 Required Data Set
+
+Provide at least:
+- 12 skill offers.
+- Multiple fictional members.
+- Multiple categories.
+- Beginner, Intermediate and Advanced offers.
+- 30-minute and 60-minute offers.
+- Costs from 1 to 5 credits.
+- Multiple future slots over seven days.
+- Offers with different ratings.
+- At least one fully booked offer for demonstration.
+
+The dataset must be fictional.
+
+---
+
+# 34. ASSESSMENT ALIGNMENT AND MARKS
+
+The application must prioritize the original assessment weighting.
+
+| Assessment area | Marks | Implementation priority |
+|---|---:|---|
+| Marketplace, search, filters and sorting | 15 | Critical |
+| Credit wallet and ledger accuracy | 15 | Critical |
+| Session booking and validation | 20 | Critical |
+| My Sessions, cancellation and ratings | 15 | Critical |
+| Mentor Desk | 10 | Critical |
+| Design and responsiveness | 10 | High |
+| Deployment and submission | 5 | Critical |
+| Demo and explanation | 10 | Critical |
+| **Total** | **100** | |
+
+Visual polish must never be prioritized over a broken booking or wallet system.
+
+---
+
+# 35. DEMONSTRATION PLAN
+
+The application must be demonstrable through public demo mode without mandatory sign-in.
+
+## Demonstration 1: Landing Page
+- Show product identity.
+- Show creator name.
+- Show roll number.
+- Enter demo mode.
+
+## Demonstration 2: Marketplace
+- Search an offer.
+- Search by mentor.
+- Apply category filter.
+- Apply level filter.
+- Sort by cost.
+- Sort by rating.
+- Open offer details.
+
+## Demonstration 3: Booking
+- Select learner.
+- Book an available slot.
+- Show unique booking ID.
+- Show updated balance.
+- Show ledger entry.
+
+## Demonstration 4: Validation
+Demonstrate:
+- Insufficient credits.
+- Self-booking.
+- Occupied slot.
+- Fourth active booking.
+- Overlapping booking.
+- Past slot.
+
+## Demonstration 5: Cancellation
+- Early cancellation.
+- Full refund.
+- Late cancellation.
+- Rounded-down 50% refund.
+- Slot reopening.
+
+## Demonstration 6: Mentor Desk
+- Switch to mentor.
+- Show bookings.
+- Complete an eligible session.
+- Show mentor earning.
+- Show ledger entry.
+
+## Demonstration 7: Ratings
+- Return to learner.
+- Rate completed session.
+- Attempt duplicate rating.
+- Show updated offer average.
+
+## Demonstration 8: Persistence
+- Refresh.
+- Verify balance.
+- Verify bookings.
+- Verify offers.
+- Verify reviews.
+
+## Demonstration 9: Extended Experience
+- Open Skill Passport.
+- Play a Game Zone challenge.
+- Show XP.
+- Show achievement.
+- Open a project or learning path.
+
+---
+
+# 36. DEPLOYMENT AND SUBMISSION
+
+## 36.1 Hosting
+
+Deploy on Vercel.
+
+## 36.2 Backend
+
+Use a persistent Supabase project.
+
+## 36.3 Environment Variables
+
+Configure:
+- Supabase project URL.
+- Supabase public/anon key.
+- Server-only secrets.
+- Storage configuration.
+- Application URL.
+
+Never expose the service-role key.
+
+## 36.4 Required Deliverables
+
+1. Public live application link.
+2. GitHub repository or source ZIP.
+3. Short feature and implementation note.
+4. AI tools used.
+5. Known issues.
+6. Final self-test confirmation.
+
+## 36.5 Public Access Test
+
+Open the live URL in a private/incognito browser.
+
+Verify:
+- Landing page opens.
+- No mandatory sign-in blocks the demo.
+- Demo mode works.
+- Public profiles and marketplace load.
+- Protected real-user actions require authentication.
+
+## 36.6 Release Checklist
+
+- Verify database migrations.
+- Verify RLS policies.
+- Verify demo data.
+- Verify booking validation.
+- Verify wallet reconciliation.
+- Verify cancellation calculations.
+- Verify mentor earning.
+- Verify mobile responsiveness.
+- Verify public deployment.
+- Verify no secrets are exposed.
+- Verify browser and backend logs.
+
+---
+
+# 37. DEVELOPMENT ROADMAP
+
+## Phase 1 — Foundation
+- Project setup.
+- Supabase configuration.
+- Database schema.
+- Authentication.
+- Demo member system.
+- RLS and authorization.
+- Member profiles.
+
+## Phase 2 — Assessment-Critical Modules
+- Marketplace.
+- Wallet.
+- Ledger.
+- Slot management.
+- Booking engine.
+- My Sessions.
+- Mentor Desk.
+- Cancellation.
+- Completion.
+- Ratings.
+
+## Phase 3 — Reliability and Public Release
+- Transaction testing.
+- Concurrency testing.
+- Demo isolation.
+- Reset-demo.
+- Error handling.
+- Persistence.
+- Responsive layouts.
+- Deployment.
+
+## Phase 4 — Visual Identity
+- Netflix-style discovery rails.
+- Dark design system.
+- Blender asset pipeline.
+- Three.js integration.
+- Responsive 3D assets.
+- Animation and interaction polish.
+
+## Phase 5 — Game Zone
+- Solo game engine.
+- Skill-specific games.
+- Difficulty levels.
+- XP.
+- Achievements.
+- Multiplayer.
+- Leaderboards.
+
+## Phase 6 — Learning Ecosystem
+- Skill Passport.
+- Skill Matchmaker.
+- Learning Quests.
+- Project Arena.
+- Community Hub.
+- Messaging enhancements.
+- Calendar.
+- Collaboration.
+
+---
+
+# 38. SUCCESS METRICS
+
+## Marketplace
+- Active offers.
+- Search-to-detail conversion.
+- Booking conversion.
+- Fully booked offer rate.
+
+## Learning
+- Sessions booked.
+- Sessions completed.
+- Cancellation rate.
+- Repeat learning activity.
+
+## Mentoring
+- Completed teaching sessions.
+- Average rating.
+- Mentor retention.
+- Offer publication rate.
+
+## Credit Economy
+- Total credits earned.
+- Total credits spent.
+- Ledger reconciliation accuracy.
+- Failed transactions.
+- Duplicate financial operations.
+
+## Game Zone
+- Active players.
+- Challenges completed.
+- Repeat game sessions.
+- Multiplayer participation.
+- Achievement completion.
+
+## Product Quality
+- Registration completion.
+- Member retention.
+- Page performance.
+- Mobile usability.
+- Application error rate.
+- Booking success rate.
+
+Credit reconciliation and booking integrity are critical quality metrics, not engagement metrics.
+
+---
+
+# 39. FINAL PRODUCT DEFINITION
+
+SkillSwap is a peer-learning ecosystem where members discover, exchange and develop skills.
+
+Its foundation is the five-module assessment system:
+
+- Skill Marketplace.
+- Credit Wallet.
+- Session Booking.
+- My Sessions.
+- Mentor Desk.
+
+Its distinctive experience is created through:
+- Netflix-style discovery.
+- Relevant Blender-quality 3D objects.
+- A Gen-Z dark visual identity.
+- Skill-specific Game Zone challenges.
+- XP and achievements.
+- Skill Passports.
+- Learning paths.
+- Project showcases.
+- Community collaboration.
+
+The credit system is the foundation of trust.
+
+The booking engine is the foundation of reliability.
+
+The discovery experience is the foundation of engagement.
+
+The extended ecosystem is the foundation of long-term growth.
+
+Every feature must strengthen these foundations rather than compromise them.
+
+**SKILLSWAP — Teach what you know. Learn what you don't. Keep every credit honest.**
+
+---
+
+# END OF FINAL PRODUCT REQUIREMENTS DOCUMENT

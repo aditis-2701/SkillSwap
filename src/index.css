@@ -1,0 +1,77 @@
+@import "tailwindcss";
+
+@layer base {
+  :root {
+    --font-display: 'Sora', system-ui, sans-serif;
+    --font-sans: 'Inter', system-ui, sans-serif;
+    --font-mono: 'JetBrains Mono', ui-monospace, monospace;
+  }
+
+  html {
+    background-color: #090909;
+    color: #F1F1F1;
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+    color-scheme: dark;
+  }
+
+  body {
+    margin: 0;
+    background-color: #090909;
+    color: #F1F1F1;
+    overflow-x: hidden;
+  }
+
+  h1, h2, h3, .font-display {
+    font-family: var(--font-display);
+    text-wrap: balance;
+  }
+
+  .font-mono-tabular {
+    font-family: var(--font-mono);
+    font-variant-numeric: tabular-nums;
+  }
+}
+
+/* Black × Deep Red × Silver Neobrutalist Design Utilities */
+.nb-card {
+  border: 2px solid #39393E;
+  box-shadow: 4px 4px 0px #000000;
+}
+
+.nb-card-lg {
+  border: 2px solid #39393E;
+  box-shadow: 6px 6px 0px #000000;
+}
+
+.nb-btn {
+  border: 2px solid #39393E;
+  box-shadow: 3px 3px 0px #000000;
+  transition: transform 0.14s ease, box-shadow 0.14s ease, background-color 0.14s ease, border-color 0.14s ease;
+}
+
+.nb-btn:hover:not(:disabled) {
+  transform: translate(-1px, -1px);
+  box-shadow: 4px 4px 0px #000000;
+}
+
+.nb-btn:active:not(:disabled) {
+  transform: translate(2px, 2px);
+  box-shadow: 1px 1px 0px #000000;
+}
+
+.rail-scroll {
+  scrollbar-width: thin;
+  scrollbar-color: #9E202B #141414;
+}
+.rail-scroll::-webkit-scrollbar {
+  height: 7px;
+}
+.rail-scroll::-webkit-scrollbar-track {
+  background: #141414;
+  border-radius: 999px;
+}
+.rail-scroll::-webkit-scrollbar-thumb {
+  background: #9E202B;
+  border-radius: 999px;
+}
