@@ -34,7 +34,34 @@ import type { Member, Namespace, OfferStatus, SkillLevel } from './src/types.ts'
 ensureSeeded();
 
 const app = express();
+app.set('trust proxy', 1);
 app.use(express.json({ limit: '1mb' }));
+
+function isHttpsRequest(req: Request): boolean {
+  const proto = String(req.headers['x-forwarded-proto'] || '').split(',')[0].trim().toLowerCase();
+  return req.secure || proto === 'https';
+}
+
+function getCookieOptions(req: Request, httpOnly: boolean) {
+  const https = isHttpsRequest(req);
+  return {
+    httpOnly,
+    sameSite: https ? ('none' as const) : ('lax' as const),
+    secure: https,
+    maxAge: 7 * 86400_000,
+    path: '/',
+  };
+}
+
+function getClearCookieOptions(req: Request, httpOnly: boolean) {
+  const https = isHttpsRequest(req);
+  return {
+    httpOnly,
+    sameSite: https ? ('none' as const) : ('lax' as const),
+    secure: https,
+    path: '/',
+  };
+}
 
 function parseCookies(req: Request): Record<string, string> {
   const header = req.headers.cookie || '';
@@ -135,7 +162,8 @@ app.get('/api/session', (req, res) => {
 app.post('/api/demo/select', (req, res) => {
   const { memberId } = req.body as { memberId?: string };
   if (!memberId) {
-    res.clearCookie('ss_demo_member');
+    res.clearCookie('ss_demo_member', getClearCookieOptions(req, false));
+    res.clearCookie('ss_session', getClearCookieOptions(req, true));
     return res.json({ ok: true, mode: 'guest' });
   }
   const row = db.prepare(`SELECT * FROM members WHERE id = ? AND namespace = 'demo'`).get(memberId) as
@@ -144,36 +172,37 @@ app.post('/api/demo/select', (req, res) => {
   if (!row) {
     throw new AppError(404, 'DEMO_MEMBER_NOT_FOUND', 'Demo member not found.');
   }
-  res.clearCookie('ss_session');
-  res.cookie('ss_demo_member', memberId, { httpOnly: false, sameSite: 'lax', maxAge: 7 * 86400_000 });
+  res.clearCookie('ss_session', getClearCookieOptions(req, true));
+  res.cookie('ss_demo_member', memberId, getCookieOptions(req, false));
   res.json({ ok: true, member: mapMemberRow(row, true) });
 });
 
-app.post('/api/demo/reset', (_req, res) => {
+app.post('/api/demo/reset', (req, res) => {
   resetDemoNamespace();
-  res.cookie('ss_demo_member', 'demo-aarav', { httpOnly: false, sameSite: 'lax', maxAge: 7 * 86400_000 });
+  res.clearCookie('ss_session', getClearCookieOptions(req, true));
+  res.cookie('ss_demo_member', 'demo-aarav', getCookieOptions(req, false));
   res.json({ ok: true, message: 'Demo environment reset to initial assessment state.' });
 });
 
 // Auth (Live Registered Users)
 app.post('/api/auth/register', (req, res) => {
   const { member, token } = registerMember(req.body || {});
-  res.clearCookie('ss_demo_member');
-  res.cookie('ss_session', token, { httpOnly: true, sameSite: 'lax', maxAge: 7 * 86400_000 });
-  res.status(201).json({ member });
+  res.clearCookie('ss_demo_member', getClearCookieOptions(req, false));
+  res.cookie('ss_session', token, getCookieOptions(req, true));
+  res.status(201).json({ member, token });
 });
 
 app.post('/api/auth/login', (req, res) => {
   const { email, password } = req.body || {};
   const { member, token } = loginMember(String(email || ''), String(password || ''));
-  res.clearCookie('ss_demo_member');
-  res.cookie('ss_session', token, { httpOnly: true, sameSite: 'lax', maxAge: 7 * 86400_000 });
-  res.json({ member });
+  res.clearCookie('ss_demo_member', getClearCookieOptions(req, false));
+  res.cookie('ss_session', token, getCookieOptions(req, true));
+  res.json({ member, token });
 });
 
-app.post('/api/auth/logout', (_req, res) => {
-  res.clearCookie('ss_session');
-  res.clearCookie('ss_demo_member');
+app.post('/api/auth/logout', (req, res) => {
+  res.clearCookie('ss_session', getClearCookieOptions(req, true));
+  res.clearCookie('ss_demo_member', getClearCookieOptions(req, false));
   res.json({ ok: true });
 });
 
@@ -677,27 +706,30 @@ app.get('/api/messages/conversations', (req, res) => {
     `)
     .all(member.id, namespace, member.id, member.id) as Array<Record<string, unknown>>;
 
-  const conversations = convRows.map((c) => {
-    const other = db
-      .prepare(`SELECT id, display_name, avatar_initials, avatar_color FROM members WHERE id = ?`)
-      .get(String(c.other_id)) as Record<string, unknown>;
-    const lastMsg = db
-      .prepare(`SELECT body, created_at FROM messages WHERE conversation_id = ? ORDER BY created_at DESC LIMIT 1`)
-      .get(String(c.id)) as { body: string; created_at: string } | undefined;
-    const unread = db
-      .prepare(`SELECT COUNT(*) AS cnt FROM messages WHERE conversation_id = ? AND sender_id != ? AND read_at IS NULL`)
-      .get(String(c.id), member.id) as { cnt: number };
-    return {
-      id: String(c.id),
-      otherMemberId: String(other.id),
-      otherMemberName: String(other.display_name),
-      otherMemberInitials: String(other.avatar_initials),
-      otherMemberColor: String(other.avatar_color),
-      lastMessage: lastMsg?.body ?? null,
-      lastMessageAt: lastMsg?.created_at ?? null,
-      unreadCount: unread.cnt,
-    };
-  });
+  const conversations = convRows
+    .map((c) => {
+      const other = db
+        .prepare(`SELECT id, display_name, avatar_initials, avatar_color FROM members WHERE id = ?`)
+        .get(String(c.other_id)) as Record<string, unknown> | undefined;
+      if (!other) return null;
+      const lastMsg = db
+        .prepare(`SELECT body, created_at FROM messages WHERE conversation_id = ? ORDER BY created_at DESC LIMIT 1`)
+        .get(String(c.id)) as { body: string; created_at: string } | undefined;
+      const unread = db
+        .prepare(`SELECT COUNT(*) AS cnt FROM messages WHERE conversation_id = ? AND sender_id != ? AND read_at IS NULL`)
+        .get(String(c.id), member.id) as { cnt: number };
+      return {
+        id: String(c.id),
+        otherMemberId: String(other.id),
+        otherMemberName: String(other.display_name),
+        otherMemberInitials: String(other.avatar_initials),
+        otherMemberColor: String(other.avatar_color),
+        lastMessage: lastMsg?.body ?? null,
+        lastMessageAt: lastMsg?.created_at ?? null,
+        unreadCount: unread.cnt,
+      };
+    })
+    .filter((c): c is NonNullable<typeof c> => Boolean(c));
 
   res.json({ conversations });
 });

@@ -100,32 +100,39 @@ export function LandingPage() {
   const [activeDomain, setActiveDomain] = useState<SkillDomain3D>('Programming');
   const [selectedFilter, setSelectedFilter] = useState<CategoryFilter>('All');
   const [loading, setLoading] = useState(true);
+  const [loadError, setLoadError] = useState('');
   const categorySectionRef = useRef<HTMLElement | null>(null);
 
   useEffect(() => {
     let active = true;
     setLoading(true);
-    const reqs: Promise<unknown>[] = [
-      apiRequest<{ offers: Offer[] }>('/api/offers'),
-      apiRequest<{ members: MentorSummary[] }>('/api/members'),
-    ];
-    if (member) {
-      reqs.push(apiRequest<{ bookings: Booking[] }>('/api/sessions'));
-    }
+    setLoadError('');
 
-    Promise.all(reqs)
-      .then((results) => {
+    const offersReq = apiRequest<{ offers: Offer[] }>('/api/offers');
+    const membersReq = apiRequest<{ members: MentorSummary[] }>('/api/members').catch(() => ({
+      members: [] as MentorSummary[],
+    }));
+    const sessionsReq = member
+      ? apiRequest<{ bookings: Booking[] }>('/api/sessions').catch(() => ({
+          bookings: [] as Booking[],
+        }))
+      : Promise.resolve({ bookings: [] as Booking[] });
+
+    Promise.all([offersReq, membersReq, sessionsReq])
+      .then(([oRes, mRes, sRes]) => {
         if (!active) return;
-        const oRes = results[0] as { offers: Offer[] };
-        const mRes = results[1] as { members: MentorSummary[] };
-        const sRes = results[2] as { bookings: Booking[] } | undefined;
-        setOffers(oRes.offers);
-        setMentors(mRes.members);
-        setMyBookings(sRes?.bookings ?? []);
+        setOffers(oRes.offers || []);
+        setMentors(mRes.members || []);
+        setMyBookings(sRes.bookings || []);
+      })
+      .catch((err) => {
+        if (!active) return;
+        setLoadError(err instanceof Error ? err.message : 'Unable to load skills right now.');
       })
       .finally(() => {
         if (active) setLoading(false);
       });
+
     return () => {
       active = false;
     };
@@ -497,6 +504,10 @@ export function LandingPage() {
               {[1, 2, 3, 4].map((i) => (
                 <div key={i} className="h-64 rounded-2xl bg-[#1C1C1F] border-2 border-[#39393E] animate-pulse" />
               ))}
+            </div>
+          ) : loadError ? (
+            <div className="nb-card rounded-2xl bg-[#252529] border-[#9E202B] p-6 text-sm font-bold text-[#FCA5A5]">
+              {loadError}
             </div>
           ) : displayedCategoryOffers.length === 0 ? (
             <div className="py-10 text-center text-sm text-[#85858B] font-medium">

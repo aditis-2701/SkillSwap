@@ -27,10 +27,26 @@ export function MatchmakerPage() {
       suggestedOffers: Offer[];
     }>
   >([]);
+  const [error, setError] = useState('');
 
   useEffect(() => {
-    if (!member || mode === 'guest') return;
-    apiRequest<{ matches: typeof matches }>('/api/matchmaker').then((res) => setMatches(res.matches));
+    if (!member || mode === 'guest') {
+      setMatches([]);
+      setError('');
+      return;
+    }
+    let active = true;
+    setError('');
+    apiRequest<{ matches: typeof matches }>('/api/matchmaker')
+      .then((res) => {
+        if (active) setMatches(res.matches || []);
+      })
+      .catch((err) => {
+        if (active) setError(err instanceof Error ? err.message : 'Unable to load matches.');
+      });
+    return () => {
+      active = false;
+    };
   }, [member?.id, mode]);
 
   if (!member || mode === 'guest') {
@@ -59,6 +75,10 @@ export function MatchmakerPage() {
           Peers with complementary teaching &amp; learning goals. All booked sessions still use standard credit transactions.
         </p>
       </div>
+
+      {error && (
+        <div className="nb-card rounded-2xl bg-[#FDE8EA] p-4 text-sm font-bold text-[#8B1A22]">{error}</div>
+      )}
 
       <div className="space-y-6">
         {matches.map((m) => (
@@ -127,10 +147,16 @@ export function MatchmakerPage() {
 export function QuestsPage() {
   const { member, mode, notify } = useSkillSwap();
   const [quests, setQuests] = useState<QuestItem[]>([]);
+  const [error, setError] = useState('');
 
   const loadQuests = useCallback(async () => {
-    const res = await apiRequest<{ quests: QuestItem[] }>('/api/quests');
-    setQuests(res.quests);
+    setError('');
+    try {
+      const res = await apiRequest<{ quests: QuestItem[] }>('/api/quests');
+      setQuests(res.quests || []);
+    } catch (err) {
+      setError(err instanceof Error ? err.message : 'Unable to load learning quests.');
+    }
   }, []);
 
   useEffect(() => {
@@ -142,10 +168,14 @@ export function QuestsPage() {
       notify('info', 'Enter Demo Mode or sign in to save quest milestone progress.');
       return;
     }
-    const res = await apiRequest<{ quests: QuestItem[] }>(`/api/quests/${questId}/stages/${stageId}/toggle`, {
-      method: 'POST',
-    });
-    setQuests(res.quests);
+    try {
+      const res = await apiRequest<{ quests: QuestItem[] }>(`/api/quests/${questId}/stages/${stageId}/toggle`, {
+        method: 'POST',
+      });
+      setQuests(res.quests || []);
+    } catch (err) {
+      notify('error', err instanceof ApiClientError ? err.message : 'Unable to update quest stage.');
+    }
   };
 
   return (
@@ -156,6 +186,10 @@ export function QuestsPage() {
           Structured learning journeys linking Marketplace mentor sessions and Game Zone challenges.
         </p>
       </div>
+
+      {error && (
+        <div className="nb-card rounded-2xl bg-[#FDE8EA] p-4 text-sm font-bold text-[#8B1A22]">{error}</div>
+      )}
 
       <div className="space-y-6">
         {quests.map((q) => {
@@ -222,6 +256,7 @@ export function QuestsPage() {
 export function ProjectsPage() {
   const { member, mode, namespace, notify } = useSkillSwap();
   const [projects, setProjects] = useState<ProjectItem[]>([]);
+  const [error, setError] = useState('');
   const [showNew, setShowNew] = useState(false);
   const [title, setTitle] = useState('');
   const [description, setDescription] = useState('');
@@ -231,8 +266,13 @@ export function ProjectsPage() {
   const [commentText, setCommentText] = useState<Record<string, string>>({});
 
   const loadProjects = useCallback(async () => {
-    const res = await apiRequest<{ projects: ProjectItem[] }>('/api/projects');
-    setProjects(res.projects);
+    setError('');
+    try {
+      const res = await apiRequest<{ projects: ProjectItem[] }>('/api/projects');
+      setProjects(res.projects || []);
+    } catch (err) {
+      setError(err instanceof Error ? err.message : 'Unable to load projects.');
+    }
   }, []);
 
   useEffect(() => {
@@ -262,19 +302,27 @@ export function ProjectsPage() {
       notify('info', 'Enter Demo Mode or sign in to like projects.');
       return;
     }
-    await apiRequest(`/api/projects/${projectId}/like`, { method: 'POST' });
-    await loadProjects();
+    try {
+      await apiRequest(`/api/projects/${projectId}/like`, { method: 'POST' });
+      await loadProjects();
+    } catch (err) {
+      notify('error', err instanceof ApiClientError ? err.message : 'Unable to update project like.');
+    }
   };
 
   const handleComment = async (projectId: string) => {
     const body = (commentText[projectId] || '').trim();
     if (!body) return;
-    await apiRequest(`/api/projects/${projectId}/comments`, {
-      method: 'POST',
-      body: JSON.stringify({ body }),
-    });
-    setCommentText((prev) => ({ ...prev, [projectId]: '' }));
-    await loadProjects();
+    try {
+      await apiRequest(`/api/projects/${projectId}/comments`, {
+        method: 'POST',
+        body: JSON.stringify({ body }),
+      });
+      setCommentText((prev) => ({ ...prev, [projectId]: '' }));
+      await loadProjects();
+    } catch (err) {
+      notify('error', err instanceof ApiClientError ? err.message : 'Unable to post comment.');
+    }
   };
 
   return (
@@ -342,6 +390,10 @@ export function ProjectsPage() {
             Submit Project
           </button>
         </form>
+      )}
+
+      {error && (
+        <div className="nb-card rounded-2xl bg-[#FDE8EA] p-4 text-sm font-bold text-[#8B1A22]">{error}</div>
       )}
 
       <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
@@ -424,23 +476,34 @@ export function ProjectsPage() {
 
 // 4. IN-APP MESSAGING
 export function MessagesPage() {
-  const { member, mode, namespace, selectDemoMember } = useSkillSwap();
+  const { member, mode, namespace, selectDemoMember, notify } = useSkillSwap();
   const [conversations, setConversations] = useState<ConversationSummary[]>([]);
   const [members, setMembers] = useState<Member[]>([]);
   const [activeConvId, setActiveConvId] = useState('');
   const [messages, setMessages] = useState<ChatMessage[]>([]);
   const [draft, setDraft] = useState('');
+  const [error, setError] = useState('');
 
   const loadConversations = useCallback(async () => {
-    if (!member || mode === 'guest') return;
-    const [cRes, mRes] = await Promise.all([
-      apiRequest<{ conversations: ConversationSummary[] }>('/api/messages/conversations'),
-      apiRequest<{ members: Member[] }>('/api/members'),
-    ]);
-    setConversations(cRes.conversations);
-    setMembers(mRes.members.filter((m) => m.id !== member.id));
-    if (!activeConvId && cRes.conversations.length > 0) {
-      setActiveConvId(cRes.conversations[0].id);
+    if (!member || mode === 'guest') {
+      setConversations([]);
+      setMembers([]);
+      setError('');
+      return;
+    }
+    setError('');
+    try {
+      const [cRes, mRes] = await Promise.all([
+        apiRequest<{ conversations: ConversationSummary[] }>('/api/messages/conversations'),
+        apiRequest<{ members: Member[] }>('/api/members'),
+      ]);
+      setConversations(cRes.conversations || []);
+      setMembers((mRes.members || []).filter((m) => m.id !== member.id));
+      if (!activeConvId && cRes.conversations.length > 0) {
+        setActiveConvId(cRes.conversations[0].id);
+      }
+    } catch (err) {
+      setError(err instanceof Error ? err.message : 'Unable to load conversations.');
     }
   }, [member?.id, mode, activeConvId]);
 
@@ -450,30 +513,46 @@ export function MessagesPage() {
 
   useEffect(() => {
     if (!activeConvId || !member) return;
-    apiRequest<{ messages: ChatMessage[] }>(`/api/messages/conversations/${activeConvId}`).then((res) =>
-      setMessages(res.messages),
-    );
-  }, [activeConvId, member?.id]);
+    let active = true;
+    apiRequest<{ messages: ChatMessage[] }>(`/api/messages/conversations/${activeConvId}`)
+      .then((res) => {
+        if (active) setMessages(res.messages || []);
+      })
+      .catch((err) => {
+        if (active) notify('error', err instanceof ApiClientError ? err.message : 'Unable to load messages.');
+      });
+    return () => {
+      active = false;
+    };
+  }, [activeConvId, member?.id, notify]);
 
   const startConversation = async (targetMemberId: string) => {
-    const res = await apiRequest<{ conversationId: string }>('/api/messages/conversations', {
-      method: 'POST',
-      body: JSON.stringify({ targetMemberId }),
-    });
-    setActiveConvId(res.conversationId);
-    await loadConversations();
+    try {
+      const res = await apiRequest<{ conversationId: string }>('/api/messages/conversations', {
+        method: 'POST',
+        body: JSON.stringify({ targetMemberId }),
+      });
+      setActiveConvId(res.conversationId);
+      await loadConversations();
+    } catch (err) {
+      notify('error', err instanceof ApiClientError ? err.message : 'Unable to start conversation.');
+    }
   };
 
   const handleSend = async (e: React.FormEvent) => {
     e.preventDefault();
     if (!draft.trim() || !activeConvId) return;
-    const res = await apiRequest<{ message: ChatMessage }>(`/api/messages/conversations/${activeConvId}`, {
-      method: 'POST',
-      body: JSON.stringify({ body: draft }),
-    });
-    setMessages((prev) => [...prev, res.message]);
-    setDraft('');
-    await loadConversations();
+    try {
+      const res = await apiRequest<{ message: ChatMessage }>(`/api/messages/conversations/${activeConvId}`, {
+        method: 'POST',
+        body: JSON.stringify({ body: draft }),
+      });
+      setMessages((prev) => [...prev, res.message]);
+      setDraft('');
+      await loadConversations();
+    } catch (err) {
+      notify('error', err instanceof ApiClientError ? err.message : 'Unable to send message.');
+    }
   };
 
   if (!member || mode === 'guest') {
@@ -500,6 +579,10 @@ export function MessagesPage() {
         <h1 className="font-display text-3xl font-extrabold text-[#1D1F24]">In-App Chat</h1>
         <p className="text-xs text-[#3D424D] font-medium mt-1">Participant-scoped private messaging between SkillSwap peers.</p>
       </div>
+
+      {error && (
+        <div className="nb-card rounded-2xl bg-[#FDE8EA] p-4 text-sm font-bold text-[#8B1A22]">{error}</div>
+      )}
 
       <div className="grid grid-cols-1 md:grid-cols-12 gap-6 min-h-[460px]">
         <div className="md:col-span-4 nb-card rounded-2xl bg-[#F7F8FA] p-4 space-y-4">
@@ -603,13 +686,23 @@ export function MessagesPage() {
 
 // 5. NOTIFICATIONS
 export function NotificationsPage() {
-  const { member, mode, refreshSession } = useSkillSwap();
+  const { member, mode, refreshSession, selectDemoMember, setAuthModalOpen, notify } = useSkillSwap();
   const [items, setItems] = useState<NotificationItem[]>([]);
+  const [error, setError] = useState('');
 
   const load = useCallback(async () => {
-    if (!member || mode === 'guest') return;
-    const res = await apiRequest<{ notifications: NotificationItem[] }>('/api/notifications');
-    setItems(res.notifications);
+    if (!member || mode === 'guest') {
+      setItems([]);
+      setError('');
+      return;
+    }
+    setError('');
+    try {
+      const res = await apiRequest<{ notifications: NotificationItem[] }>('/api/notifications');
+      setItems(res.notifications || []);
+    } catch (err) {
+      setError(err instanceof Error ? err.message : 'Unable to load notifications.');
+    }
   }, [member?.id, mode]);
 
   useEffect(() => {
@@ -617,9 +710,42 @@ export function NotificationsPage() {
   }, [load]);
 
   const markAllRead = async () => {
-    await apiRequest('/api/notifications/read-all', { method: 'POST' });
-    await Promise.all([load(), refreshSession()]);
+    try {
+      await apiRequest('/api/notifications/read-all', { method: 'POST' });
+      await Promise.all([load(), refreshSession()]);
+    } catch (err) {
+      notify('error', err instanceof ApiClientError ? err.message : 'Unable to mark notifications read.');
+    }
   };
+
+  if (!member || mode === 'guest') {
+    return (
+      <div className="max-w-3xl mx-auto px-4 py-16 text-center space-y-4">
+        <div className="nb-card rounded-3xl bg-[#F7F8FA] p-8 space-y-4">
+          <h1 className="font-display text-3xl font-extrabold text-[#1D1F24]">Notifications</h1>
+          <p className="text-sm text-[#4E5563]">
+            Enter Demo Mode or sign in to view session confirmations, credit alerts, and peer messages.
+          </p>
+          <div className="flex flex-wrap justify-center gap-3 pt-1">
+            <button
+              type="button"
+              onClick={() => selectDemoMember('demo-aarav')}
+              className="nb-btn px-5 py-2.5 rounded-xl bg-[#8B1A22] hover:bg-[#6F131A] text-[#F7F8FA] text-sm font-extrabold cursor-pointer"
+            >
+              Enter Demo Mode
+            </button>
+            <button
+              type="button"
+              onClick={() => setAuthModalOpen(true)}
+              className="nb-btn px-5 py-2.5 rounded-xl bg-[#DCE0E6] text-[#1D1F24] text-sm font-bold cursor-pointer"
+            >
+              Sign In / Register
+            </button>
+          </div>
+        </div>
+      </div>
+    );
+  }
 
   return (
     <div className="max-w-[900px] mx-auto px-4 sm:px-6 lg:px-8 py-8 pb-20 space-y-6">
@@ -636,7 +762,9 @@ export function NotificationsPage() {
         )}
       </div>
 
-      {items.length === 0 ? (
+      {error ? (
+        <div className="nb-card rounded-2xl bg-[#FDE8EA] p-6 text-sm font-bold text-[#8B1A22]">{error}</div>
+      ) : items.length === 0 ? (
         <div className="nb-card rounded-2xl bg-[#F7F8FA] p-8 text-center text-sm text-[#4E5563]">
           No notifications yet.
         </div>

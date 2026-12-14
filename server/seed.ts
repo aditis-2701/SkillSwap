@@ -633,6 +633,21 @@ function seedNamespace(ns: Namespace) {
     }
   }
 
+  // Seed initial Projects in both demo and live namespaces so Project Arena is populated
+  if (!db.prepare('SELECT id FROM projects WHERE id = ?').get(`${idPrefix}-proj-1`)) {
+    db.prepare(`
+      INSERT INTO projects (id, namespace, creator_id, title, description, category, skills_used_json, external_url, created_at)
+      VALUES
+        (?, ?, ?, 'Obsidian UI Token Kit', 'Open-source dark theme design token system built after 3 peer typography critique sessions.', 'Design', '["Figma","CSS Variables","Typography"]', 'https://github.com/skillswap-demo/obsidian-tokens', ?),
+        (?, ?, ?, 'FastAPI Async Task Queue', 'Lightweight task runner with retry backoff and idempotency keys crafted during mentor office hours.', 'Programming', '["Python","FastAPI","SQLite"]', 'https://github.com/skillswap-demo/fastapi-queue', ?),
+        (?, ?, ?, 'Acoustic Loop Station Sketch', '4-track fingerstyle ambient loop mixed with clean dynamic EQ and room reverb.', 'Music', '["Guitar","Logic Pro","EQ"]', 'https://github.com/skillswap-demo/acoustic-loop', ?)
+    `).run(
+      `${idPrefix}-proj-1`, ns, `${idPrefix}-maya`, now,
+      `${idPrefix}-proj-2`, ns, `${idPrefix}-aarav`, now,
+      `${idPrefix}-proj-3`, ns, `${idPrefix}-kabir`, now,
+    );
+  }
+
   // Demo-specific assessment test fixtures
   if (ns === 'demo') {
     const aaravId = 'demo-aarav';
@@ -701,17 +716,6 @@ function seedNamespace(ns: Namespace) {
           credit_cost_snapshot, status, created_at, completed_at
         ) VALUES ('demo-bk-to-rate', 'SS-3988', 'demo', 'demo-off-07', ?, ?, ?, 1, 'Completed', ?, ?)
       `).run(aaravId, mayaId, slotId, isoOffset(-2000), isoOffset(-1470));
-    }
-
-    // Seed Projects in demo namespace
-    if (!db.prepare('SELECT id FROM projects WHERE id = ?').get('demo-proj-1')) {
-      db.prepare(`
-        INSERT INTO projects (id, namespace, creator_id, title, description, category, skills_used_json, external_url, created_at)
-        VALUES
-          ('demo-proj-1', 'demo', 'demo-maya', 'Obsidian UI Token Kit', 'Open-source dark theme design token system built after 3 peer typography critique sessions.', 'Design', '["Figma","CSS Variables","Typography"]', 'https://github.com/skillswap-demo/obsidian-tokens', ?),
-          ('demo-proj-2', 'demo', 'demo-aarav', 'FastAPI Async Task Queue', 'Lightweight task runner with retry backoff and idempotency keys crafted during mentor office hours.', 'Programming', '["Python","FastAPI","SQLite"]', 'https://github.com/skillswap-demo/fastapi-queue', ?),
-          ('demo-proj-3', 'demo', 'demo-kabir', 'Acoustic Loop Station Sketch', '4-track fingerstyle ambient loop mixed with clean dynamic EQ and room reverb.', 'Music', '["Guitar","Logic Pro","EQ"]', 'https://github.com/skillswap-demo/acoustic-loop', ?)
-      `).run(now, now, now);
     }
 
     // Seed initial conversation between Aarav and Maya

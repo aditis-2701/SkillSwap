@@ -28,6 +28,7 @@ export function MySessionsPage() {
   const [bookings, setBookings] = useState<Booking[]>([]);
   const [tab, setTab] = useState<'Booked' | 'Completed' | 'Cancelled'>('Booked');
   const [loading, setLoading] = useState(true);
+  const [error, setError] = useState('');
   const [busyId, setBusyId] = useState('');
 
   // Rating modal state
@@ -43,13 +44,17 @@ export function MySessionsPage() {
   const loadSessions = useCallback(async () => {
     if (!member || mode === 'guest') {
       setBookings([]);
+      setError('');
       setLoading(false);
       return;
     }
     setLoading(true);
+    setError('');
     try {
       const res = await apiRequest<{ bookings: Booking[] }>('/api/sessions');
       setBookings(res.bookings);
+    } catch (err) {
+      setError(err instanceof Error ? err.message : 'Unable to load your sessions.');
     } finally {
       setLoading(false);
     }
@@ -192,7 +197,11 @@ export function MySessionsPage() {
         })}
       </div>
 
-      {loading ? (
+      {error ? (
+        <div className="nb-card rounded-2xl bg-[#252529] border-[#9E202B] p-5 text-sm font-bold text-[#FCA5A5]">
+          {error}
+        </div>
+      ) : loading ? (
         <div className="h-44 rounded-2xl bg-[#1C1C1F] border-2 border-[#39393E] animate-pulse" />
       ) : filtered.length === 0 ? (
         <div className="nb-card rounded-2xl bg-[#1C1C1F] p-10 text-center space-y-3">

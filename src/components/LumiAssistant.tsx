@@ -239,7 +239,7 @@ export function LumiAssistant() {
                   </span>
                 </div>
                 <p className="text-[11px] text-[#85858B] truncate">
-                  {member ? `${member.displayName} · ${member.walletBalance} cr` : mode === 'guest' ? 'Guest mode' : 'SkillSwap helper'}
+                  {member ? `${member.displayName} · ${member.balance ?? 0} cr` : mode === 'guest' ? 'Guest mode' : 'SkillSwap helper'}
                 </p>
               </div>
             </div>

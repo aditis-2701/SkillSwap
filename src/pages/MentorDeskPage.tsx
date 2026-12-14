@@ -29,6 +29,7 @@ export function MentorDeskPage() {
   const { mode, member, refreshSession, selectDemoMember, setAuthModalOpen, notify } = useSkillSwap();
   const [data, setData] = useState<MentorDeskData | null>(null);
   const [loading, setLoading] = useState(true);
+  const [error, setError] = useState('');
   const [showCreate, setShowCreate] = useState(false);
 
   // Create offer form state
@@ -51,13 +52,17 @@ export function MentorDeskPage() {
   const loadDesk = useCallback(async () => {
     if (!member || mode === 'guest') {
       setData(null);
+      setError('');
       setLoading(false);
       return;
     }
     setLoading(true);
+    setError('');
     try {
       const res = await apiRequest<MentorDeskData>('/api/mentor/desk');
       setData(res);
+    } catch (err) {
+      setError(err instanceof Error ? err.message : 'Unable to load Mentor Desk data.');
     } finally {
       setLoading(false);
     }
@@ -363,7 +368,11 @@ export function MentorDeskPage() {
         </form>
       )}
 
-      {loading || !data ? (
+      {error ? (
+        <div className="nb-card rounded-2xl bg-[#252529] border-[#9E202B] p-5 text-sm font-bold text-[#FCA5A5]">
+          {error}
+        </div>
+      ) : loading || !data ? (
         <div className="h-48 rounded-2xl bg-[#1C1C1F] border-2 border-[#39393E] animate-pulse" />
       ) : (
         <>

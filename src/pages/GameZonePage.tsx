@@ -334,15 +334,19 @@ export function GameZonePage() {
   }, [difficulty, activeGame]);
 
   const loadOverview = useCallback(async () => {
-    const res = await apiRequest<{
-      leaderboard: LeaderboardRow[];
-      recentSessions: RecentSessionRow[];
-      achievementsCatalog: AchievementItem[];
-    }>('/api/games/overview');
-    setLeaderboard(res.leaderboard);
-    setRecentSessions(res.recentSessions || []);
-    setAchievements(res.achievementsCatalog);
-  }, []);
+    try {
+      const res = await apiRequest<{
+        leaderboard: LeaderboardRow[];
+        recentSessions: RecentSessionRow[];
+        achievementsCatalog: AchievementItem[];
+      }>('/api/games/overview');
+      setLeaderboard(res.leaderboard || []);
+      setRecentSessions(res.recentSessions || []);
+      setAchievements(res.achievementsCatalog || []);
+    } catch (err) {
+      notify('error', err instanceof ApiClientError ? err.message : 'Unable to load Game Zone standings.');
+    }
+  }, [notify]);
 
   useEffect(() => {
     loadOverview();

@@ -29,6 +29,13 @@ export function ExplorePage() {
   const [error, setError] = useState('');
 
   useEffect(() => {
+    setQuery(searchParams.get('q') || '');
+    setCategory(searchParams.get('category') || 'All');
+    setLevel(searchParams.get('level') || 'All');
+    setSort(searchParams.get('sort') || 'rating_desc');
+  }, [searchParams]);
+
+  useEffect(() => {
     let active = true;
     setLoading(true);
     setError('');

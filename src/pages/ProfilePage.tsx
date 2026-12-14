@@ -81,6 +81,7 @@ export function ProfilePage() {
     useSkillSwap();
   const [data, setData] = useState<ProfileResponse | null>(null);
   const [loading, setLoading] = useState(true);
+  const [error, setError] = useState('');
 
   const [verifyOpen, setVerifyOpen] = useState(false);
   const [verifySkillName, setVerifySkillName] = useState('Python & FastAPI');
@@ -91,13 +92,18 @@ export function ProfilePage() {
 
   const loadProfile = useCallback(async () => {
     if (!targetId) {
+      setError('');
       setLoading(false);
       return;
     }
     setLoading(true);
+    setError('');
     try {
       const res = await apiRequest<ProfileResponse>(`/api/members/${targetId}`);
       setData(res);
+    } catch (err) {
+      setData(null);
+      setError(err instanceof Error ? err.message : 'Unable to load member profile.');
     } finally {
       setLoading(false);
     }
@@ -110,12 +116,16 @@ export function ProfilePage() {
   const togglePrivacy = async (key: keyof Member['privacy']) => {
     if (!data?.isOwner) return;
     const nextPrivacy = { ...data.member.privacy, [key]: !data.member.privacy[key] };
-    await apiRequest('/api/profile', {
-      method: 'PATCH',
-      body: JSON.stringify({ privacy: nextPrivacy }),
-    });
-    notify('info', 'Privacy setting updated.');
-    await Promise.all([loadProfile(), refreshSession()]);
+    try {
+      await apiRequest('/api/profile', {
+        method: 'PATCH',
+        body: JSON.stringify({ privacy: nextPrivacy }),
+      });
+      notify('info', 'Privacy setting updated.');
+      await Promise.all([loadProfile(), refreshSession()]);
+    } catch (err) {
+      notify('error', err instanceof ApiClientError ? err.message : 'Unable to update privacy setting.');
+    }
   };
 
   const handleSubmitVerification = async (e: React.FormEvent) => {
@@ -168,6 +178,16 @@ export function ProfilePage() {
               Sign In / Register
             </button>
           </div>
+        </div>
+      </div>
+    );
+  }
+
+  if (error) {
+    return (
+      <div className="max-w-3xl mx-auto px-4 py-16 text-center">
+        <div className="nb-card rounded-2xl bg-[#252529] border-[#9E202B] p-6 text-sm font-bold text-[#FCA5A5]">
+          {error}
         </div>
       </div>
     );

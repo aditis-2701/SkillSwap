@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react';
 import { Download, ShieldCheck } from 'lucide-react';
-import { apiRequest } from '../lib/api.ts';
+import { apiDownload, apiRequest } from '../lib/api.ts';
 import { useSkillSwap } from '../context/SkillSwapContext.tsx';
 import type { WalletSummary } from '../types.ts';
 
@@ -14,10 +14,11 @@ const TX_TYPE_LABELS: Record<string, string> = {
 };
 
 export function WalletPage() {
-  const { mode, member, selectDemoMember, setAuthModalOpen } = useSkillSwap();
+  const { mode, member, selectDemoMember, setAuthModalOpen, notify } = useSkillSwap();
   const [wallet, setWallet] = useState<WalletSummary | null>(null);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState('');
+  const [exporting, setExporting] = useState(false);
 
   useEffect(() => {
     if (!member || mode === 'guest') {
@@ -82,13 +83,24 @@ export function WalletPage() {
           </p>
         </div>
 
-        <a
-          href="/api/wallet/export"
-          className="nb-btn inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-[#9E202B] hover:bg-[#B52D38] text-xs font-extrabold text-[#F1F1F1] whitespace-nowrap self-start"
+        <button
+          type="button"
+          disabled={exporting}
+          onClick={async () => {
+            setExporting(true);
+            try {
+              await apiDownload('/api/wallet/export', `skillswap-ledger-${member.id}.csv`);
+            } catch (err) {
+              notify('error', err instanceof Error ? err.message : 'Unable to export wallet ledger.');
+            } finally {
+              setExporting(false);
+            }
+          }}
+          className="nb-btn inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-[#9E202B] hover:bg-[#B52D38] disabled:opacity-60 text-xs font-extrabold text-[#F1F1F1] whitespace-nowrap self-start cursor-pointer"
         >
           <Download className="w-4 h-4" />
-          Export Ledger CSV
-        </a>
+          {exporting ? 'Exporting...' : 'Export Ledger CSV'}
+        </button>
       </div>
 
       {error ? (

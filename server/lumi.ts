@@ -95,7 +95,7 @@ export async function askLumiAssistant(params: {
         mode: params.mode,
         name: params.member.displayName,
         role: params.member.role,
-        credits: params.member.walletBalance,
+        credits: params.member.balance ?? 0,
         level: params.member.level,
         xp: params.member.xp,
         learningInterests: params.member.learningInterests,

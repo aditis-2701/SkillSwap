@@ -1,5 +1,5 @@
 import React, { createContext, useCallback, useContext, useEffect, useState } from 'react';
-import { apiRequest, setApiDemoHeader } from '../lib/api.ts';
+import { apiRequest, setApiAuthToken, setApiDemoHeader } from '../lib/api.ts';
 import type { Member, Namespace } from '../types.ts';
 
 interface ToastMessage {
@@ -71,8 +71,12 @@ export function SkillSwapProvider({ children }: { children: React.ReactNode }) {
         unreadNotifications: number;
       }>('/api/session');
       if (data.mode === 'demo' && data.member) {
+        setApiAuthToken('');
         setApiDemoHeader(data.member.id);
+      } else if (data.mode === 'live' && data.member) {
+        setApiDemoHeader('');
       } else {
+        setApiAuthToken('');
         setApiDemoHeader('');
       }
       setState({
@@ -94,6 +98,7 @@ export function SkillSwapProvider({ children }: { children: React.ReactNode }) {
 
   const selectDemoMember = useCallback(
     async (memberId: string | null) => {
+      setApiAuthToken('');
       setApiDemoHeader(memberId || '');
       await apiRequest('/api/demo/select', {
         method: 'POST',
@@ -111,8 +116,9 @@ export function SkillSwapProvider({ children }: { children: React.ReactNode }) {
   );
 
   const resetDemo = useCallback(async () => {
-    await apiRequest('/api/demo/reset', { method: 'POST' });
+    setApiAuthToken('');
     setApiDemoHeader('demo-aarav');
+    await apiRequest('/api/demo/reset', { method: 'POST' });
     await refreshSession();
     notify('success', 'Demo dataset reset to clean initial assessment state.');
   }, [notify, refreshSession]);
@@ -120,10 +126,13 @@ export function SkillSwapProvider({ children }: { children: React.ReactNode }) {
   const login = useCallback(
     async (email: string, password: string) => {
       setApiDemoHeader('');
-      await apiRequest('/api/auth/login', {
+      const res = await apiRequest<{ member: Member; token?: string }>('/api/auth/login', {
         method: 'POST',
         body: JSON.stringify({ email, password }),
       });
+      if (res.token) {
+        setApiAuthToken(res.token);
+      }
       await refreshSession();
       setAuthModalOpen(false);
       notify('success', 'Signed in successfully.');
@@ -141,10 +150,13 @@ export function SkillSwapProvider({ children }: { children: React.ReactNode }) {
       learningInterest?: string;
     }) => {
       setApiDemoHeader('');
-      await apiRequest('/api/auth/register', {
+      const res = await apiRequest<{ member: Member; token?: string }>('/api/auth/register', {
         method: 'POST',
         body: JSON.stringify(payload),
       });
+      if (res.token) {
+        setApiAuthToken(res.token);
+      }
       await refreshSession();
       setAuthModalOpen(false);
       notify('success', 'Account created — 10 initial learning credits granted.');
@@ -153,6 +165,7 @@ export function SkillSwapProvider({ children }: { children: React.ReactNode }) {
   );
 
   const logout = useCallback(async () => {
+    setApiAuthToken('');
     setApiDemoHeader('');
     await apiRequest('/api/auth/logout', { method: 'POST' });
     await refreshSession();
